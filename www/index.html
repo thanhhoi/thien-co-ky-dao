@@ -1,0 +1,4530 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#120d0a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Thiên Cơ Kỳ Đạo" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <title>Thiên Cơ Kỳ Đạo v2.0 — Cờ Tướng AI Chiến Thần &amp; 2 Người Offline</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%238c1414' stroke='%23eab308' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23fde68a' stroke-width='1.5'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' fill='%23fef08a' font-family='serif' font-weight='bold'%3E%E5%B8%A5%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-deep: #0c0907;
+      --bg-panel: rgba(27, 20, 16, 0.9);
+      --border-gold: rgba(218, 168, 84, 0.24);
+      --border-gold-bright: rgba(234, 179, 8, 0.68);
+      --text-main: #f6efe4;
+      --text-muted: rgba(243, 228, 204, 0.65);
+      --text-dim: rgba(243, 228, 204, 0.42);
+      --gold: #eab308;
+      --amber: #f59e0b;
+      --emerald: #34d399;
+      --crimson: #ef4444;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at 18% 8%, #281b14 0%, #140e0b 55%, #090706 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .hanzi-font {
+      font-family: "Kaiti SC", "STKaiti", "KaiTi", "SimKai", "Noto Serif CJK TC", "Noto Serif CJK SC", "Songti SC", "PMingLiU", serif;
+    }
+    .mono-font {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(12, 9, 7, 0.82);
+      border-bottom: 1px solid rgba(218, 168, 84, 0.18);
+      backdrop-filter: blur(12px);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-seal {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 55%, #78350f 100%);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+      color: #fde68a;
+      font-size: 20px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .brand-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #fef3c7;
+    }
+    .badge-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .badge-emerald {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .badge-amber {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+    .badge-red {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+    }
+    .subtitle-text {
+      margin: 1px 0 0 0;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      max-width: 420px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    /* Buttons & Inputs */
+    button, select {
+      font-family: inherit;
+    }
+    .ctrl-btn {
+      background: rgba(255, 248, 235, 0.06);
+      border: 1px solid var(--border-gold);
+      color: #f4ead8;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .ctrl-btn:hover:not(:disabled) {
+      background: rgba(218, 168, 84, 0.17);
+      border-color: rgba(234, 179, 8, 0.52);
+    }
+    .ctrl-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #e0ac44 0%, #b5791b 100%);
+      border: 1px solid rgba(254, 240, 138, 0.45);
+      color: #181109;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: filter 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+    }
+    .gold-btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+      box-shadow: 0 5px 16px rgba(224, 172, 68, 0.32);
+    }
+    .ctrl-btn:disabled, .gold-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .pill-active {
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.28), rgba(180, 83, 9, 0.36)) !important;
+      border-color: #eab308 !important;
+      color: #fef08a !important;
+      box-shadow: inset 0 0 10px rgba(234, 179, 8, 0.18);
+    }
+    .coach-active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.26), rgba(5, 150, 105, 0.36)) !important;
+      border-color: #34d399 !important;
+      color: #a7f3d0 !important;
+    }
+    /* Main Grid */
+    .main-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 14px 18px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .main-grid {
+        grid-template-columns: 7fr 5fr;
+      }
+    }
+    .glass-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.46);
+    }
+    /* Left Stage */
+    .board-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+    .player-bar {
+      width: 100%;
+      max-width: 500px;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .player-info {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .side-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .avatar-red {
+      background: linear-gradient(135deg, #881313, #520909);
+      border: 1px solid rgba(248, 113, 113, 0.65);
+      color: #fecaca;
+    }
+    .avatar-black {
+      background: linear-gradient(135deg, #2b303b, #14171d);
+      border: 1px solid rgba(161, 161, 170, 0.55);
+      color: #f4f4f5;
+    }
+    .player-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .player-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fffbeb;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 215px;
+    }
+    .captured-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      min-height: 18px;
+      align-items: center;
+      margin-top: 2px;
+    }
+    .cap-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .cap-red {
+      background: rgba(127, 29, 29, 0.85);
+      color: #fecaca;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+    }
+    .cap-black {
+      background: rgba(39, 39, 42, 0.92);
+      color: #e4e4e7;
+      border: 1px solid rgba(161, 161, 170, 0.45);
+    }
+    .right-metrics {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+    .clock-pill {
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(218, 168, 84, 0.25);
+      font-size: 13px;
+      font-weight: 800;
+      color: #fef3c7;
+      min-width: 56px;
+      text-align: center;
+    }
+    .clock-low {
+      background: rgba(153, 27, 27, 0.55);
+      border-color: #f87171;
+      color: #fecaca;
+    }
+    /* Board + Eval Bar Stage */
+    .board-stage {
+      width: 100%;
+      max-width: 500px;
+      margin: 6px 0;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 8px;
+      user-select: none;
+    }
+    .eval-bar {
+      width: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(218, 168, 84, 0.35);
+      background: #18181b;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .eval-black {
+      width: 100%;
+      background: linear-gradient(180deg, #18181b 0%, #3f3f46 100%);
+      transition: height 0.3s ease;
+    }
+    .eval-red {
+      width: 100%;
+      background: linear-gradient(0deg, #991b1b 0%, #ef4444 100%);
+      transition: height 0.3s ease;
+    }
+    .eval-midline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      background: rgba(253, 224, 71, 0.85);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .board-box {
+      position: relative;
+      flex: 1;
+      max-width: 472px;
+      aspect-ratio: 9 / 10.25;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(217, 152, 62, 0.5);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      background: #d9a45b;
+    }
+    #xiangqiCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: pointer;
+      touch-action: none;
+    }
+    .floating-banner {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(127, 29, 29, 0.94);
+      border: 1px solid rgba(253, 224, 71, 0.75);
+      color: #fef3c7;
+      font-weight: 800;
+      font-size: 12.5px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.55);
+      z-index: 10;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .overlay-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 6, 5, 0.74);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 20;
+    }
+    .action-bar-primary {
+      width: 100%;
+      max-width: 500px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .action-bar-secondary {
+      width: 100%;
+      max-width: 500px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+    /* Right Sidebar Cards */
+    .side-column {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      width: 100%;
+    }
+    .card-pad {
+      padding: 13px 15px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fcd34d;
+    }
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .field-row {
+      margin-bottom: 9px;
+    }
+    .field-label-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      margin-bottom: 4px;
+      color: rgba(254, 243, 199, 0.82);
+    }
+    .select-input {
+      width: 100%;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.52);
+      border: 1px solid rgba(218, 168, 84, 0.32);
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #fffbeb;
+      outline: none;
+    }
+    .select-input:focus {
+      border-color: #eab308;
+    }
+    .two-col-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #eab308;
+      cursor: pointer;
+      height: 6px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .stat-cell {
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(218, 168, 84, 0.16);
+      padding: 6px 4px;
+      text-align: center;
+    }
+    .stat-label {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 2px;
+    }
+    .stat-val {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #fde68a;
+    }
+    .pv-box {
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(218, 168, 84, 0.16);
+      padding: 7px 10px;
+    }
+    .coach-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      margin-right: 4px;
+    }
+    .history-scroll {
+      max-height: 135px;
+      min-height: 92px;
+      overflow-y: auto;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.36);
+      border: 1px solid rgba(218, 168, 84, 0.15);
+      padding: 7px 9px;
+      font-size: 12px;
+    }
+    .history-grid {
+      display: grid;
+      grid-template-columns: 34px 1fr 1fr;
+      row-gap: 3px;
+    }
+    .history-scroll::-webkit-scrollbar { width: 6px; }
+    .history-scroll::-webkit-scrollbar-thumb { background: rgba(218, 168, 84, 0.35); border-radius: 4px; }
+    /* Modals */
+    .modal-fixed {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 4, 3, 0.8);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 18px 20px;
+    }
+    .code-snippet {
+      background: rgba(0,0,0,0.6);
+      border: 1px solid rgba(218, 168, 84, 0.25);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: #fde68a;
+      overflow-x: auto;
+      margin: 5px 0 10px;
+    }
+    .toast-popup {
+      pointer-events: none;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 16px;
+      border-radius: 11px;
+      background: rgba(45, 26, 10, 0.96);
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      color: #fef3c7;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.65);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 60;
+    }
+    .hidden {
+      display: none !important;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .thinking-dot {
+      animation: pulseDot 1s infinite ease-in-out;
+    }
+    @media (max-width: 520px) {
+      .mode-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .brand-title { font-size: 14.5px; }
+      .ctrl-btn { padding: 6px 7px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand-seal hanzi-font">帥</div>
+        <div>
+          <div class="brand-title-wrap">
+            <h1 class="brand-title">Thiên Cơ Kỳ Đạo 2.0</h1>
+            <span id="workerBadge" class="badge-pill badge-emerald">Offline 100% • Đa Luồng</span>
+          </div>
+          <p id="openingBanner" class="subtitle-text">Chế độ: Đấu Ván Chuẩn (32 Quân)</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="pieceStyleBtn" type="button" class="ctrl-btn" title="Đổi bộ quân cờ chạm khắc nghệ nhân (Không chữ Việt)">
+          <span>Quân:</span>
+          <span id="pieceStyleLabel" style="color:#fcd34d">Hoàng Dương</span>
+        </button>
+        <button id="themeCycleBtn" type="button" class="ctrl-btn" title="Đổi chất liệu mặt bàn cờ">
+          <span>Bàn:</span>
+          <span id="themeCycleLabel" style="color:#fcd34d">Gỗ Hương</span>
+        </button>
+        <button id="soundToggleBtn" type="button" class="ctrl-btn" title="Bật / Tắt âm thanh quân cờ">
+          <span id="soundToggleLabel">🔊 Âm thanh</span>
+        </button>
+        <button id="deployModalBtn" type="button" class="ctrl-btn" title="Hướng dẫn đóng gói CH Play, iPhone App Store &amp; Web">
+          📦 Đóng Gói App
+        </button>
+        <button id="rulesModalBtn" type="button" class="ctrl-btn" title="Kiến trúc AI Chiến Thần v2.0">
+          ⚡ Engine v2
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-grid">
+
+    <!-- Left Column: Board & Interactive Controls -->
+    <section class="board-column">
+      <!-- Top Player Bar -->
+      <div class="glass-panel player-bar">
+        <div class="player-info">
+          <div id="topSideAvatar" class="side-avatar avatar-black hanzi-font">將</div>
+          <div style="min-width:0">
+            <div class="player-name-row">
+              <span id="topPlayerName" class="player-name">AI Chiến Thần (Quân Đen)</span>
+              <span id="topTurnBadge" class="badge-pill badge-amber thinking-dot hidden">Đang tính...</span>
+            </div>
+            <div id="topCapturedRow" class="captured-row">
+              <span style="font-size:11px;color:var(--text-dim)">Chưa bắt quân</span>
+            </div>
+          </div>
+        </div>
+        <div class="right-metrics">
+          <div>
+            <div style="font-size:9.5px;text-transform:uppercase;color:var(--text-dim)">Thế trận</div>
+            <div id="evalNumericBadge" class="mono-font" style="font-size:13px;font-weight:800;color:#fcd34d">+0.12</div>
+          </div>
+          <div id="topClockBadge" class="clock-pill mono-font">∞</div>
+        </div>
+      </div>
+
+      <!-- Board + Live Evaluation Bar -->
+      <div class="board-stage">
+        <div class="eval-bar" title="Thanh đánh giá ưu thế trực tiếp (Đỏ vs Đen)">
+          <div id="evalBlackFill" class="eval-black" style="height: 50%;"></div>
+          <div id="evalRedFill" class="eval-red" style="height: 50%;"></div>
+          <div class="eval-midline"></div>
+        </div>
+
+        <div id="boardContainer" class="board-box">
+          <canvas id="xiangqiCanvas"></canvas>
+
+          <div id="boardAlertBanner" class="floating-banner hidden">CHIẾU TƯỚNG!</div>
+
+          <!-- Game Over Card -->
+          <div id="gameOverOverlay" class="overlay-backdrop hidden">
+            <div class="glass-panel" style="padding:20px;max-width:340px;width:100%;text-align:center;border-color:rgba(251,191,36,0.5)">
+              <div id="gameOverIcon" class="hanzi-font" style="width:54px;height:54px;margin:0 auto 10px;border-radius:14px;background:rgba(180,83,9,0.3);border:1px solid rgba(251,191,36,0.55);display:flex;align-items:center;justify-content:center;font-size:28px;color:#fde68a">帥</div>
+              <h2 id="gameOverTitle" style="margin:0 0 6px;font-size:19px;font-weight:800;color:#fef3c7">Chiếu Bí — Đỏ Thắng!</h2>
+              <p id="gameOverReason" style="margin:0 0 16px;font-size:13px;color:var(--text-muted);line-height:1.45">Đối phương hết nước đi hợp lệ.</p>
+              <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+                <button id="overlayRematchBtn" type="button" class="gold-btn">Đấu Ván Mới</button>
+                <button id="overlayReviewBtn" type="button" class="ctrl-btn">Xem Lại Bàn Cờ</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Player Bar -->
+      <div class="glass-panel player-bar">
+        <div class="player-info">
+          <div id="bottomSideAvatar" class="side-avatar avatar-red hanzi-font">帥</div>
+          <div style="min-width:0">
+            <div class="player-name-row">
+              <span id="bottomPlayerName" class="player-name">Bạn (Quân Đỏ — Đi Tiên)</span>
+              <span id="bottomTurnBadge" class="badge-pill badge-red">Lượt Đỏ</span>
+            </div>
+            <div id="bottomCapturedRow" class="captured-row">
+              <span style="font-size:11px;color:var(--text-dim)">Chưa bắt quân</span>
+            </div>
+          </div>
+        </div>
+        <div class="right-metrics">
+          <div>
+            <div style="font-size:9.5px;text-transform:uppercase;color:var(--text-dim)">Số hiệp</div>
+            <div id="moveCounterLabel" style="font-size:13px;font-weight:800;color:#fef3c7">Hiệp 1</div>
+          </div>
+          <div id="bottomClockBadge" class="clock-pill mono-font">∞</div>
+        </div>
+      </div>
+
+      <!-- Row 1 Controls: Core Game Actions -->
+      <div class="action-bar-primary">
+        <button id="newGameBtn" type="button" class="gold-btn">⚔️ Ván Mới</button>
+        <button id="undoBtn" type="button" class="ctrl-btn">↩️ Đi Lại</button>
+        <button id="flipBoardBtn" type="button" class="ctrl-btn">🔄 Xoay Bàn</button>
+        <button id="forceMoveBtn" type="button" class="ctrl-btn" title="Yêu cầu AI đánh ngay lập tức">⚡ Đi Ngay</button>
+      </div>
+
+      <!-- Row 2 Controls: Smart Coach ("Tự Động Tự Chỉ") & 2-Player Tabletop -->
+      <div class="action-bar-secondary">
+        <button id="autoCoachBtn" type="button" class="ctrl-btn" title="Tự động phân tích &amp; vẽ mũi tên chỉ nước mạnh nhất + cảnh báo đe dọa mỗi lượt">
+          🎯 Tự Chỉ: <span id="autoCoachState">Tắt</span>
+        </button>
+        <button id="autoPlayBtn" type="button" class="ctrl-btn" title="AI tự động cầm quân đánh thay cho bên của bạn">
+          🤖 Tự Đánh: <span id="autoPlayState">Tắt</span>
+        </button>
+        <button id="hintBtn" type="button" class="ctrl-btn" title="Chỉ ngay 1 nước tối ưu nhất hiện tại">
+          💡 Gợi Ý AI
+        </button>
+        <button id="faceToFaceBtn" type="button" class="ctrl-btn" title="Xoay ngược quân đối phương 180° khi 2 người ngồi đối diện qua điện thoại/máy tính bảng">
+          👥 Đối Diện: <span id="faceToFaceState">Tắt</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Right Column: Mode, AI Strength, Clocks, Live Analysis & Notation -->
+    <aside class="side-column">
+
+      <!-- Card 1: Mode (1P vs AI / 2P Offline / AI vs AI) & Strength -->
+      <div class="glass-panel card-pad">
+        <div class="card-header">
+          <h2 class="card-title">Chế Độ Thi Đấu &amp; Cấp Độ AI</h2>
+          <span id="eloEstimateBadge" class="badge-pill badge-amber">~2850 ELO • Chiến Thần</span>
+        </div>
+
+        <div class="mode-grid">
+          <button id="modePlayRedBtn" type="button" class="ctrl-btn pill-active">🔴 Đỏ vs AI</button>
+          <button id="modePlayBlackBtn" type="button" class="ctrl-btn">⚫ Đen vs AI</button>
+          <button id="modeTwoPlayerBtn" type="button" class="ctrl-btn">👥 2 Người</button>
+          <button id="modeAiVsAiBtn" type="button" class="ctrl-btn">🤖 AI Đấu AI</button>
+        </div>
+
+        <div class="field-row">
+          <div class="field-label-line">
+            <label for="aiLevelSelect">Trình độ trí tuệ nhân tạo (AI v2.0):</label>
+            <span id="aiTimeReadout" style="color:#fcd34d;font-weight:700">Tối đa 3.5 giây / nước</span>
+          </div>
+          <select id="aiLevelSelect" class="select-input">
+            <option value="1">Cấp 1 — Tập Sự (Depth 3 • Làm quen nhẹ nhàng)</option>
+            <option value="2">Cấp 2 — Kỳ Thủ CLB (Depth 5 • 0.45s)</option>
+            <option value="3">Cấp 3 — Kiện Tướng Quốc Gia (Depth 8 • 1.2s + Sách ĐKT)</option>
+            <option value="4">Cấp 4 — Đại Kiện Tướng (Depth 10–11 • 2.2s + SEE/LMR)</option>
+            <option value="5">Cấp 5 — Đặc Cấp Quốc Tế Đại Sư (Depth 11–13 • 3.0s)</option>
+            <option value="6" selected>Cấp 6 — Chiến Thần Bất Bại (Mạnh Nhất • Depth 12–16+)</option>
+          </select>
+        </div>
+
+        <div class="two-col-controls">
+          <div>
+            <div class="field-label-line">
+              <label for="thinkTimeSlider">Thời gian tính (Cấp 6):</label>
+              <span id="thinkTimeValue" class="mono-font" style="color:#fcd34d;font-weight:800">3.5s</span>
+            </div>
+            <input id="thinkTimeSlider" type="range" min="1" max="10" step="0.5" value="3.5" />
+          </div>
+          <div>
+            <div class="field-label-line">
+              <label for="clockSelect">Đồng hồ ván đấu:</label>
+            </div>
+            <select id="clockSelect" class="select-input" style="padding:5px 8px;font-size:12px">
+              <option value="0" selected>∞ Không giới hạn</option>
+              <option value="300">⏱️ Cờ Chớp 5 phút</option>
+              <option value="600">⏱️ Cờ Nhanh 10 phút</option>
+              <option value="900">⏱️ Tiêu Chuẩn 15p + 5s</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="padding-top:8px;border-top:1px solid rgba(218,168,84,0.16)">
+          <div class="field-label-line">
+            <label for="scenarioSelect">Bàn cờ &amp; Cờ thế thực chiến:</label>
+            <button id="openFenModalBtn" type="button" style="background:none;border:none;color:#fcd34d;font-size:11.5px;font-weight:700;text-decoration:underline;cursor:pointer;padding:0">Nhập/Xuất FEN</button>
+          </div>
+          <select id="scenarioSelect" class="select-input">
+            <option value="standard" selected>♟️ Đấu Ván Chuẩn 32 Quân (Sách Khai Cuộc Đại Kiện Tướng)</option>
+            <option value="ma_hau_phao">🔥 Cờ Thế 1: Mã Hậu Pháo Tuyệt Sát (3 nước)</option>
+            <option value="khong_minh">🔥 Cờ Thế 2: Khổng Minh Tá Tiễn — Xe Pháo Mã Sát Cục</option>
+            <option value="thiet_mon_thuyen">🔥 Cờ Thế 3: Thiết Môn Thuyên (Phối hợp Song Xe 7 nước)</option>
+            <option value="co_tan_xe_tot">🔥 Cờ Tàn Đỉnh Cao: Xe Mã Tốt công phá Xe Sĩ Tượng Toàn</option>
+          </select>
+          <p id="scenarioDesc" style="margin:6px 0 0;font-size:11px;color:var(--text-muted);line-height:1.45">
+            Chơi trực tiếp với AI Chiến Thần hoặc bật chế độ 👥 2 Người để hai người tự đấu offline trên cùng thiết bị.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 2: Real-Time Engine & Auto-Coach Telemetry -->
+      <div class="glass-panel card-pad">
+        <div class="card-header">
+          <h2 class="card-title">Trợ Lý Chiến Thuật &amp; Thông Số AI</h2>
+          <span id="engineStatusText" style="font-size:11.5px;font-weight:700;color:#6ee7b7">Sẵn sàng chiến đấu</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-cell">
+            <div class="stat-label">Độ sâu</div>
+            <div id="statDepth" class="stat-val mono-font">—</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-label">Đã duyệt</div>
+            <div id="statNodes" class="stat-val mono-font">0</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-label">Tốc độ</div>
+            <div id="statNps" class="stat-val mono-font" style="color:#6ee7b7">—</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-label">Ưu thế Đỏ</div>
+            <div id="statScore" class="stat-val mono-font">+0.12</div>
+          </div>
+        </div>
+
+        <div class="pv-box">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim);margin-bottom:3px">
+            <span>Đường cờ tối ưu &amp; Chỉ dẫn chiến thuật:</span>
+            <span id="statTimeSpent" class="mono-font">0 ms</span>
+          </div>
+          <div id="statPvLine" class="mono-font" style="font-size:12px;color:#fef3c7;line-height:1.45;word-break:break-word">
+            Bật "🎯 Tự Chỉ" để AI tự động vẽ mũi tên nước mạnh nhất (#1, #2) và cảnh báo đe dọa sau mỗi nước!
+          </div>
+          <div class="coach-legend">
+            <span><i class="legend-dot" style="background:#10b981"></i>Nước #1 tối ưu</span>
+            <span><i class="legend-dot" style="background:#38bdf8"></i>Phương án #2</span>
+            <span><i class="legend-dot" style="background:#ef4444"></i>Đối phương đe dọa</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Move History -->
+      <div class="glass-panel card-pad">
+        <div class="card-header" style="margin-bottom:7px">
+          <h2 class="card-title">Biên Bản Ván Đấu</h2>
+          <button id="copyNotationBtn" type="button" class="ctrl-btn" style="padding:4px 9px;font-size:11px">📋 Sao chép</button>
+        </div>
+        <div id="moveHistoryBox" class="history-scroll mono-font">
+          <div style="color:var(--text-dim);text-align:center;padding:24px 0;font-family:sans-serif">Chưa có nước đi nào được thực hiện.</div>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- FEN Import / Export Modal -->
+  <div id="fenModal" class="modal-fixed hidden">
+    <div class="glass-panel modal-card">
+      <div class="card-header">
+        <h3 style="margin:0;font-size:16px;font-weight:800;color:#fef3c7">Nhập / Xuất Mã Thế Cờ (FEN)</h3>
+        <button id="closeFenModalBtn" type="button" class="ctrl-btn">✕</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 8px">Sao chép mã FEN hiện tại hoặc dán thế cờ Tướng bất kỳ để giải cờ thế / đấu 2 người / đấu với AI:</p>
+      <textarea id="fenInputBox" rows="3" class="select-input mono-font" style="margin-bottom:10px;resize:vertical"></textarea>
+      <div id="fenErrorMsg" class="hidden" style="color:#f87171;font-size:12px;margin-bottom:8px;font-weight:600"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
+        <button id="copyFenBtn" type="button" class="ctrl-btn">Sao chép FEN hiện tại</button>
+        <button id="applyFenBtn" type="button" class="gold-btn">Nạp Thế Cờ Này</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Engine v2.0 Architecture Modal -->
+  <div id="rulesModal" class="modal-fixed hidden">
+    <div class="glass-panel modal-card">
+      <div class="card-header">
+        <h3 style="margin:0;font-size:16px;font-weight:800;color:#fef3c7">Nâng Cấp Trí Tuệ Nhân Tạo v2.0</h3>
+        <button id="closeRulesModalBtn" type="button" class="ctrl-btn">✕</button>
+      </div>
+      <div style="font-size:13px;line-height:1.58;color:rgba(254,243,199,0.88)">
+        <p><strong style="color:#fcd34d">1. Bảng băm 2 tầng (2-Way Bucketed TT — 1.048.576 thế) &amp; History Gravity:</strong> Bảo toàn tuyệt đối các nhánh tính sâu khỏi bị ghi đè bởi nhánh nông; áp dụng thưởng/phạt trọng số lịch sử (Bonus + Malus chuẩn Stockfish/Pikafish) và LMR Logarit giúp đạt độ sâu 12–16+ nước.</p>
+        <p><strong style="color:#fcd34d">2. Sắp xếp bắt quân thông minh (SEE-Lite) &amp; Delta Pruning:</strong> Nhận biết quân có căn bảo vệ để không thí quân vô ích và mở rộng chiều sâu tại các đòn chiếu / đe dọa sát cục (Mate-Threat Extension).</p>
+        <p><strong style="color:#fcd34d">3. Tự Động Tự Chỉ (Multi-PV Coach) &amp; 2 Người Offline:</strong> Vẽ trực tiếp nước mạnh nhất (#1), phương án thay thế (#2) và đòn rình rập của đối thủ ngay trên mặt bàn cờ; hỗ trợ 2 người ngồi đối diện xoay quân 180° kèm đồng hồ thi đấu thực tế hoàn toàn không cần mạng.</p>
+        <p><strong style="color:#fcd34d">4. Quân cờ chạm nổi 3D nguyên bản:</strong> Loại bỏ hoàn toàn chữ phụ tiếng Việt trên mặt quân, chế tác 4 bộ quân 3D (Hoàng Dương, Hắc Đàn Vàng 24K, Bạch Ngọc và Đồ Hình Chiến Quốc).</p>
+      </div>
+      <div style="text-align:right;margin-top:14px">
+        <button id="okRulesModalBtn" type="button" class="gold-btn">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Packaging Guide Modal (CH Play, iOS App Store, Web PWA) -->
+  <div id="deployModal" class="modal-fixed hidden">
+    <div class="glass-panel modal-card">
+      <div class="card-header">
+        <h3 style="margin:0;font-size:16px;font-weight:800;color:#fef3c7">📦 Đóng Gói Lên CH Play, iPhone &amp; Web</h3>
+        <button id="closeDeployModalBtn" type="button" class="ctrl-btn">✕</button>
+      </div>
+      <div style="font-size:12.5px;line-height:1.55;color:rgba(254,243,199,0.88)">
+        <p style="margin-top:0">Ứng dụng này được thiết kế <strong>100% độc lập không phụ thuộc mạng (Zero-CDN Offline)</strong>. Sử dụng gói <code>co-tuong-release-kit.zip</code> đi kèm để xuất bản ngay lên cả 3 nền tảng:</p>
+
+        <div style="font-weight:800;color:#fcd34d;margin-top:8px">1. Đưa lên Web &amp; Cài trực tiếp lên màn hình chính (PWA Offline):</div>
+        <div class="code-snippet mono-font"># Giải nén thư mục www/ lên Netlify, Vercel, Cloudflare Pages hoặc GitHub Pages.<br/># Trên iPhone (Safari): Chia sẻ -&gt; Thêm vào MH chính (Chạy full-screen không cần mạng!)</div>
+
+        <div style="font-weight:800;color:#fcd34d">2. Đóng gói Android (.AAB / .APK) đưa lên Google Play (CH Play):</div>
+        <div class="code-snippet mono-font">npm install<br/>npx cap add android<br/>npx cap sync android<br/>npx cap open android   # Trong Android Studio: Build -&gt; Generate Signed App Bundle (.aab)</div>
+
+        <div style="font-weight:800;color:#fcd34d">3. Đóng gói iPhone / iPad (.IPA) đưa lên Apple App Store:</div>
+        <div class="code-snippet mono-font">npx cap add ios<br/>npx cap sync ios<br/>npx cap open ios       # Trong Xcode (macOS): Product -&gt; Archive -&gt; Distribute App</div>
+      </div>
+      <div style="text-align:right;margin-top:12px">
+        <button id="okDeployModalBtn" type="button" class="gold-btn">Đã sẵn sàng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastBox" class="toast-popup">Đã thực hiện!</div>
+
+  <script>
+    'use strict';
+
+    // =========================================================================
+    // 1. SUPER-GRANDMASTER XIANGQI ENGINE v2.0 (100% Offline, Shared Core)
+    // =========================================================================
+    function createEngineCore() {
+      const IN_BOARD = new Uint8Array(256);
+      const IN_FORT = new Uint8Array(256);
+      for (let r = 3; r <= 12; r++) {
+        for (let c = 3; c <= 11; c++) {
+          const sq = (r << 4) + c;
+          IN_BOARD[sq] = 1;
+          if (c >= 6 && c <= 8 && ((r >= 3 && r <= 5) || (r >= 10 && r <= 12))) {
+            IN_FORT[sq] = 1;
+          }
+        }
+      }
+
+      const KING_DELTAS = [-16, 16, -1, 1];
+      const ADVISOR_DELTAS = [-17, -15, 15, 17];
+      const ELEPHANT_DELTAS = [-34, -30, 30, 34];
+      const ELEPHANT_EYES = [-17, -15, 15, 17];
+      const HORSE_DELTAS = [
+        [-33, -16], [-31, -16],
+        [-18, -1],  [14, -1],
+        [-14, 1],   [18, 1],
+        [31, 16],   [33, 16]
+      ];
+
+      const LMR_TABLE = Array.from({ length: 64 }, () => new Uint8Array(128));
+      for (let d = 1; d < 64; d++) {
+        for (let m = 1; m < 128; m++) {
+          LMR_TABLE[d][m] = Math.max(0, Math.floor(0.65 + (Math.log(d) * Math.log(m)) / 2.25));
+        }
+      }
+
+      const PST_RAW = [
+        [
+           0,  0,  0,  0,  0,  0,  0,  0,  0,
+           0,  0,  0,  0,  0,  0,  0,  0,  0,
+           0,  0,  0,  0,  0,  0,  0,  0,  0,
+           0,  0,  0,  0,  0,  0,  0,  0,  0,
+           0,  0,  0,  0,  0,  0,  0,  0,  0,
+           0,  0,  0,  0,  0,  0,  0,  0,  0,
+           0,  0,  0,  0,  0,  0,  0,  0,  0,
+           0,  0,  0,  1, -8,  1,  0,  0,  0,
+           0,  0,  0,  2,  8,  2,  0,  0,  0,
+           0,  0,  0, 11, 15, 11,  0,  0,  0
+        ],
+        [
+           0,  0,  0,  0,  0,  0,  0,  0,  0,
+           0,  0,  0,  0,  0,  0,  0,  0,  0,
+           0,  0,  0,  0,  0,  0,  0,  0,  0,
+           0,  0,  0,  0,  0,  0,  0,  0,  0,
+           0,  0,  0,  0,  0,  0,  0,  0,  0,
+           0,  0,  0,  0,  0,  0,  0,  0,  0,
+           0,  0,  0,  0,  0,  0,  0,  0,  0,
+           0,  0,  0, 20,  0, 20,  0,  0,  0,
+           0,  0,  0,  0, 26,  0,  0,  0,  0,
+           0,  0,  0, 20,  0, 20,  0,  0,  0
+        ],
+        [
+           0,  0,  0,  0,  0,  0,  0,  0,  0,
+           0,  0,  0,  0,  0,  0,  0,  0,  0,
+           0,  0,  0,  0,  0,  0,  0,  0,  0,
+           0,  0,  0,  0,  0,  0,  0,  0,  0,
+           0,  0,  0,  0,  0,  0,  0,  0,  0,
+           0,  0, 22,  0,  0,  0, 22,  0,  0,
+           0,  0,  0,  0,  0,  0,  0,  0,  0,
+          18,  0,  0,  0, 28,  0,  0,  0, 18,
+           0,  0,  0,  0,  0,  0,  0,  0,  0,
+           0,  0, 20,  0,  0,  0, 20,  0,  0
+        ],
+        [
+           4,  8, 16, 14,  6, 14, 16,  8,  4,
+           6, 14, 30, 20, 10, 20, 30, 14,  6,
+          12, 18, 20, 26, 22, 26, 20, 18, 12,
+          10, 24, 20, 26, 22, 26, 20, 24, 10,
+           6, 16, 16, 20, 18, 20, 16, 16,  6,
+           4, 12, 16, 15, 14, 15, 16, 12,  4,
+           2,  8, 10,  8, 12,  8, 10,  8,  2,
+           4,  2,  8,  8,  4,  8,  8,  2,  4,
+           0,  2,  4,  4, -8,  4,  4,  2,  0,
+          -2, -4,  0,  0,  0,  0,  0, -4, -2
+        ],
+        [
+          16, 16, 14, 20, 18, 20, 14, 16, 16,
+          22, 26, 24, 30, 32, 30, 24, 26, 22,
+          14, 16, 14, 20, 20, 20, 14, 16, 14,
+          14, 20, 18, 24, 24, 24, 18, 20, 14,
+          14, 18, 16, 22, 22, 22, 16, 18, 14,
+          12, 16, 14, 20, 20, 20, 14, 16, 12,
+           8, 12, 10, 16, 15, 16, 10, 12,  8,
+           6, 10,  8, 16, 14, 16,  8, 10,  6,
+           8,  6,  8, 18, 10, 18,  8,  6,  8,
+          -2, 10,  6, 16, 12, 16,  6, 10, -2
+        ],
+        [
+           6,  4,  2, -10, -12, -10,  2,  4,  6,
+           4,  4,  2,  -4, -14,  -4,  2,  4,  4,
+           4,  8,  6,   2,  12,   2,  6,  8,  4,
+           0,  2,  2,   4,  10,   4,  2,  2,  0,
+          -2,  0,  4,   4,   8,   4,  4,  0, -2,
+           0,  0,  2,   4,  10,   4,  2,  0,  0,
+           0,  0,  0,   4,  12,   4,  0,  0,  0,
+           4,  0,  8,   6,  16,   6,  8,  0,  4,
+           0,  2,  4,   6,   8,   6,  4,  2,  0,
+           0,  0,  2,   6,   8,   6,  2,  0,  0
+        ],
+        [
+           4, 10, 16, 24, 30, 24, 16, 10,  4,
+          26, 40, 54, 72, 82, 72, 54, 40, 26,
+          26, 38, 50, 64, 72, 64, 50, 38, 26,
+          20, 30, 40, 52, 58, 52, 40, 30, 20,
+          16, 22, 28, 36, 42, 36, 28, 22, 16,
+           4,  0,  8,  0, 12,  0,  8,  0,  4,
+          -2,  0, -2,  0,  6,  0, -2,  0, -2,
+           0,  0,  0,  0,  0,  0,  0,  0,  0,
+           0,  0,  0,  0,  0,  0,  0,  0,  0,
+           0,  0,  0,  0,  0,  0,  0,  0,  0
+        ]
+      ];
+
+      const BASE_MATERIAL_MG = [10000, 130, 130, 440, 995, 465, 95];
+      const BASE_MATERIAL_EG = [10000, 145, 140, 485, 1065, 420, 120];
+      const PIECE_SEE_VAL    = [10000, 135, 135, 450, 1000, 455, 140];
+      const MVV_VAL          = [100, 15, 15, 45, 98, 47, 20];
+
+      const PST_MG = Array.from({ length: 24 }, () => new Int16Array(256));
+      const PST_EG = Array.from({ length: 24 }, () => new Int16Array(256));
+      for (let t = 0; t < 7; t++) {
+        for (let r = 0; r < 10; r++) {
+          for (let c = 0; c < 9; c++) {
+            const sqRed = ((r + 3) << 4) + (c + 3);
+            const sqBlk = ((12 - r) << 4) + (11 - c);
+            const bonus = PST_RAW[t][r * 9 + c] * 2;
+            PST_MG[8 + t][sqRed] = BASE_MATERIAL_MG[t] + bonus;
+            PST_EG[8 + t][sqRed] = BASE_MATERIAL_EG[t] + bonus;
+            PST_MG[16 + t][sqBlk] = BASE_MATERIAL_MG[t] + bonus;
+            PST_EG[16 + t][sqBlk] = BASE_MATERIAL_EG[t] + bonus;
+          }
+        }
+      }
+
+      let rngState = 0x9E3779B9;
+      function rand32() {
+        rngState ^= rngState << 13;
+        rngState ^= rngState >>> 17;
+        rngState ^= rngState << 5;
+        return rngState >>> 0;
+      }
+
+      const ZOBRIST_LO = Array.from({ length: 24 }, () => new Uint32Array(256));
+      const ZOBRIST_HI = Array.from({ length: 24 }, () => new Uint32Array(256));
+      for (let p = 8; p <= 22; p++) {
+        for (let sq = 0; sq < 256; sq++) {
+          if (IN_BOARD[sq]) {
+            ZOBRIST_LO[p][sq] = rand32();
+            ZOBRIST_HI[p][sq] = rand32();
+          }
+        }
+      }
+      const SIDE_LO = rand32();
+      const SIDE_HI = rand32();
+
+      // 2-Way Bucketed Transposition Table (1,048,576 entries)
+      const TT_BUCKETS = 1 << 19;
+      const TT_MASK = TT_BUCKETS - 1;
+      const TT_SIZE = TT_BUCKETS * 2;
+      const TT_EXACT = 1, TT_ALPHA = 2, TT_BETA = 3;
+      const ttLock = new Uint32Array(TT_SIZE);
+      const ttMove = new Int32Array(TT_SIZE);
+      const ttScore = new Int16Array(TT_SIZE);
+      const ttDepth = new Int8Array(TT_SIZE);
+      const ttFlag = new Uint8Array(TT_SIZE);
+      const ttGen = new Uint8Array(TT_SIZE);
+      let searchGen = 1;
+
+      const board = new Uint8Array(256);
+      const kingSq = new Uint8Array(2);
+      let side = 0, rootSide = 0;
+      let hashLo = 0, hashHi = 0;
+      let mgScore = [0, 0], egScore = [0, 0];
+      let phaseCount = 0;
+      const PHASE_WEIGHT = [0, 0, 0, 2, 4, 2, 0];
+
+      const MAX_HIST = 1024;
+      const histMove = new Int32Array(MAX_HIST);
+      const histHashLo = new Uint32Array(MAX_HIST);
+      const histHashHi = new Uint32Array(MAX_HIST);
+      let histPly = 0;
+
+      const MAX_PLY = 64;
+      const moveBuf = new Int32Array(MAX_PLY * 128);
+      const scoreBuf = new Int32Array(MAX_PLY * 128);
+      const quietTried = new Int32Array(MAX_PLY * 64);
+      const killer1 = new Int32Array(MAX_PLY);
+      const killer2 = new Int32Array(MAX_PLY);
+      const history = [new Int32Array(65536), new Int32Array(65536)];
+      const counterMoves = new Int32Array(65536);
+
+      const MATE_SCORE = 29000;
+      const INF = 30000;
+      const START_FEN = 'rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w - - 0 1';
+
+      function clearTT() {
+        ttFlag.fill(0);
+        ttGen.fill(0);
+        killer1.fill(0);
+        killer2.fill(0);
+        history[0].fill(0);
+        history[1].fill(0);
+        counterMoves.fill(0);
+        searchGen = 1;
+      }
+
+      function charToPiece(ch) {
+        switch (ch) {
+          case 'K': return 8;  case 'A': return 9;  case 'B': case 'E': return 10;
+          case 'N': case 'H': return 11; case 'R': return 12; case 'C': return 13; case 'P': return 14;
+          case 'k': return 16; case 'a': return 17; case 'b': case 'e': return 18;
+          case 'n': case 'h': return 19; case 'r': return 20; case 'c': return 21; case 'p': return 22;
+          default: return 0;
+        }
+      }
+
+      function pieceToChar(pc) {
+        const map = {
+          8:'K', 9:'A', 10:'B', 11:'N', 12:'R', 13:'C', 14:'P',
+          16:'k', 17:'a', 18:'b', 19:'n', 20:'r', 21:'c', 22:'p'
+        };
+        return map[pc] || '';
+      }
+
+      function recomputeIncremental() {
+        hashLo = 0; hashHi = 0;
+        mgScore[0] = 0; mgScore[1] = 0;
+        egScore[0] = 0; egScore[1] = 0;
+        phaseCount = 0;
+        kingSq[0] = 0; kingSq[1] = 0;
+        for (let r = 3; r <= 12; r++) {
+          for (let c = 3; c <= 11; c++) {
+            const sq = (r << 4) + c;
+            const pc = board[sq];
+            if (pc) {
+              hashLo = (hashLo ^ ZOBRIST_LO[pc][sq]) >>> 0;
+              hashHi = (hashHi ^ ZOBRIST_HI[pc][sq]) >>> 0;
+              const s = (pc & 16) ? 1 : 0;
+              mgScore[s] += PST_MG[pc][sq];
+              egScore[s] += PST_EG[pc][sq];
+              phaseCount += PHASE_WEIGHT[pc & 7];
+              if ((pc & 7) === 0) kingSq[s] = sq;
+            }
+          }
+        }
+        if (side === 1) {
+          hashLo = (hashLo ^ SIDE_LO) >>> 0;
+          hashHi = (hashHi ^ SIDE_HI) >>> 0;
+        }
+      }
+
+      function loadFEN(fen) {
+        const targetFen = (fen && fen.trim()) ? fen.trim() : START_FEN;
+        board.fill(0);
+        const parts = targetFen.split(/\s+/);
+        const rows = parts[0].split('/');
+        if (rows.length !== 10) return false;
+        for (let r = 0; r < 10; r++) {
+          let c = 0;
+          for (let i = 0; i < rows[r].length; i++) {
+            const ch = rows[r][i];
+            if (ch >= '1' && ch <= '9') c += ch.charCodeAt(0) - 48;
+            else {
+              const pc = charToPiece(ch);
+              if (!pc || c >= 9) return false;
+              board[((r + 3) << 4) + (c + 3)] = pc;
+              c++;
+            }
+          }
+          if (c !== 9) return false;
+        }
+        side = (parts[1] === 'b' || parts[1] === 'B') ? 1 : 0;
+        histPly = 0;
+        recomputeIncremental();
+        if (!kingSq[0] || !kingSq[1]) return false;
+        if (inCheck(1 - side)) return false;
+        return true;
+      }
+
+      function toFEN() {
+        const rows = [];
+        for (let r = 3; r <= 12; r++) {
+          let rowStr = '';
+          let empty = 0;
+          for (let c = 3; c <= 11; c++) {
+            const pc = board[(r << 4) + c];
+            if (!pc) empty++;
+            else {
+              if (empty > 0) { rowStr += empty; empty = 0; }
+              rowStr += pieceToChar(pc);
+            }
+          }
+          if (empty > 0) rowStr += empty;
+          rows.push(rowStr);
+        }
+        return rows.join('/') + ' ' + (side === 0 ? 'w' : 'b') + ' - - 0 ' + (Math.floor(histPly / 2) + 1);
+      }
+
+      function isSquareAttackedBy(sq, attackerSide) {
+        const attTag = attackerSide === 0 ? 8 : 16;
+        const attChariot = attTag | 4;
+        const attCannon = attTag | 5;
+        const attHorse = attTag | 3;
+        const attPawn = attTag | 6;
+        const attAdv = attTag | 1;
+        const attEle = attTag | 2;
+        const attKing = attTag | 0;
+
+        for (let d = 0; d < 4; d++) {
+          const delta = KING_DELTAS[d];
+          let s2 = sq + delta;
+          if (IN_BOARD[s2] && board[s2] === attKing && IN_FORT[sq]) return true;
+          while (IN_BOARD[s2]) {
+            const pc = board[s2];
+            if (pc) {
+              if (pc === attChariot) return true;
+              s2 += delta;
+              while (IN_BOARD[s2]) {
+                const pc2 = board[s2];
+                if (pc2) {
+                  if (pc2 === attCannon) return true;
+                  break;
+                }
+                s2 += delta;
+              }
+              break;
+            }
+            s2 += delta;
+          }
+        }
+
+        if (board[sq - 17] === 0 && (board[sq - 33] === attHorse || board[sq - 18] === attHorse)) return true;
+        if (board[sq - 15] === 0 && (board[sq - 31] === attHorse || board[sq - 14] === attHorse)) return true;
+        if (board[sq + 15] === 0 && (board[sq + 31] === attHorse || board[sq + 14] === attHorse)) return true;
+        if (board[sq + 17] === 0 && (board[sq + 33] === attHorse || board[sq + 18] === attHorse)) return true;
+
+        if (attackerSide === 0) {
+          if (board[sq + 16] === attPawn) return true;
+          if (sq < 0x80 && (board[sq - 1] === attPawn || board[sq + 1] === attPawn)) return true;
+        } else {
+          if (board[sq - 16] === attPawn) return true;
+          if (sq >= 0x80 && (board[sq - 1] === attPawn || board[sq + 1] === attPawn)) return true;
+        }
+
+        if (IN_FORT[sq]) {
+          for (let i = 0; i < 4; i++) if (board[sq + ADVISOR_DELTAS[i]] === attAdv) return true;
+        }
+        if (attackerSide === 0 ? (sq >= 0x80) : (sq < 0x80)) {
+          for (let i = 0; i < 4; i++) {
+            if (board[sq + ELEPHANT_EYES[i]] === 0 && board[sq + ELEPHANT_DELTAS[i]] === attEle) return true;
+          }
+        }
+        return false;
+      }
+
+      function inCheck(s) {
+        const ksq = kingSq[s];
+        if (!ksq) return true;
+        const oppTag = s === 0 ? 16 : 8;
+        const oppChariot = oppTag | 4;
+        const oppCannon = oppTag | 5;
+        const oppHorse = oppTag | 3;
+        const oppPawn = oppTag | 6;
+        const oppKing = oppTag | 0;
+
+        for (let d = 0; d < 4; d++) {
+          const delta = KING_DELTAS[d];
+          let sq = ksq + delta;
+          while (IN_BOARD[sq]) {
+            const pc = board[sq];
+            if (pc) {
+              if (pc === oppChariot || pc === oppKing) return true;
+              sq += delta;
+              while (IN_BOARD[sq]) {
+                const pc2 = board[sq];
+                if (pc2) {
+                  if (pc2 === oppCannon) return true;
+                  break;
+                }
+                sq += delta;
+              }
+              break;
+            }
+            sq += delta;
+          }
+        }
+
+        if (board[ksq - 17] === 0 && (board[ksq - 33] === oppHorse || board[ksq - 18] === oppHorse)) return true;
+        if (board[ksq - 15] === 0 && (board[ksq - 31] === oppHorse || board[ksq - 14] === oppHorse)) return true;
+        if (board[ksq + 15] === 0 && (board[ksq + 31] === oppHorse || board[ksq + 14] === oppHorse)) return true;
+        if (board[ksq + 17] === 0 && (board[ksq + 33] === oppHorse || board[ksq + 18] === oppHorse)) return true;
+
+        const pawnForwardFrom = s === 0 ? (ksq - 16) : (ksq + 16);
+        if (board[pawnForwardFrom] === oppPawn || board[ksq - 1] === oppPawn || board[ksq + 1] === oppPawn) return true;
+        return false;
+      }
+
+      function makeMove(mv) {
+        const src = mv & 0xFF;
+        const dst = (mv >> 8) & 0xFF;
+        const cap = (mv >> 16) & 0xFF;
+        const pc = board[src];
+        if (!pc) return false;
+        const s = side;
+
+        histMove[histPly] = mv;
+        histHashLo[histPly] = hashLo;
+        histHashHi[histPly] = hashHi;
+        histPly++;
+
+        board[src] = 0;
+        hashLo = (hashLo ^ ZOBRIST_LO[pc][src] ^ ZOBRIST_LO[pc][dst] ^ SIDE_LO) >>> 0;
+        hashHi = (hashHi ^ ZOBRIST_HI[pc][src] ^ ZOBRIST_HI[pc][dst] ^ SIDE_HI) >>> 0;
+        mgScore[s] += PST_MG[pc][dst] - PST_MG[pc][src];
+        egScore[s] += PST_EG[pc][dst] - PST_EG[pc][src];
+
+        if (cap) {
+          const opp = 1 - s;
+          hashLo = (hashLo ^ ZOBRIST_LO[cap][dst]) >>> 0;
+          hashHi = (hashHi ^ ZOBRIST_HI[cap][dst]) >>> 0;
+          mgScore[opp] -= PST_MG[cap][dst];
+          egScore[opp] -= PST_EG[cap][dst];
+          phaseCount -= PHASE_WEIGHT[cap & 7];
+        }
+
+        board[dst] = pc;
+        if ((pc & 7) === 0) kingSq[s] = dst;
+        side = 1 - s;
+
+        if (inCheck(s)) {
+          unmakeMove();
+          return false;
+        }
+        return true;
+      }
+
+      function unmakeMove() {
+        if (histPly <= 0) return 0;
+        histPly--;
+        const mv = histMove[histPly];
+        hashLo = histHashLo[histPly];
+        hashHi = histHashHi[histPly];
+
+        const src = mv & 0xFF;
+        const dst = (mv >> 8) & 0xFF;
+        const cap = (mv >> 16) & 0xFF;
+        const s = 1 - side;
+        const pc = board[dst];
+
+        board[src] = pc;
+        board[dst] = cap;
+        if ((pc & 7) === 0) kingSq[s] = src;
+
+        mgScore[s] += PST_MG[pc][src] - PST_MG[pc][dst];
+        egScore[s] += PST_EG[pc][src] - PST_EG[pc][dst];
+        if (cap) {
+          mgScore[side] += PST_MG[cap][dst];
+          egScore[side] += PST_EG[cap][dst];
+          phaseCount += PHASE_WEIGHT[cap & 7];
+        }
+        side = s;
+        return mv;
+      }
+
+      function makeNullMove() {
+        histMove[histPly] = 0;
+        histHashLo[histPly] = hashLo;
+        histHashHi[histPly] = hashHi;
+        histPly++;
+        hashLo = (hashLo ^ SIDE_LO) >>> 0;
+        hashHi = (hashHi ^ SIDE_HI) >>> 0;
+        side = 1 - side;
+      }
+
+      function unmakeNullMove() {
+        histPly--;
+        hashLo = histHashLo[histPly];
+        hashHi = histHashHi[histPly];
+        side = 1 - side;
+      }
+
+      function genMoves(ply, capturesOnly) {
+        const base = ply << 7;
+        let count = 0;
+        const s = side;
+        const ownTag = s === 0 ? 8 : 16;
+
+        for (let r = 3; r <= 12; r++) {
+          const rowOff = r << 4;
+          for (let c = 3; c <= 11; c++) {
+            const src = rowOff + c;
+            const pc = board[src];
+            if ((pc & ownTag) === 0) continue;
+            const type = pc & 7;
+
+            if (type === 4) {
+              for (let d = 0; d < 4; d++) {
+                const delta = KING_DELTAS[d];
+                let dst = src + delta;
+                while (IN_BOARD[dst]) {
+                  const target = board[dst];
+                  if (!target) {
+                    if (!capturesOnly) moveBuf[base + count++] = src | (dst << 8);
+                  } else {
+                    if ((target & ownTag) === 0) moveBuf[base + count++] = src | (dst << 8) | (target << 16);
+                    break;
+                  }
+                  dst += delta;
+                }
+              }
+            } else if (type === 5) {
+              for (let d = 0; d < 4; d++) {
+                const delta = KING_DELTAS[d];
+                let dst = src + delta;
+                while (IN_BOARD[dst]) {
+                  const target = board[dst];
+                  if (!target) {
+                    if (!capturesOnly) moveBuf[base + count++] = src | (dst << 8);
+                  } else {
+                    dst += delta;
+                    while (IN_BOARD[dst]) {
+                      const cap = board[dst];
+                      if (cap) {
+                        if ((cap & ownTag) === 0) moveBuf[base + count++] = src | (dst << 8) | (cap << 16);
+                        break;
+                      }
+                      dst += delta;
+                    }
+                    break;
+                  }
+                  dst += delta;
+                }
+              }
+            } else if (type === 3) {
+              for (let i = 0; i < 8; i++) {
+                if (board[src + HORSE_DELTAS[i][1]] !== 0) continue;
+                const dst = src + HORSE_DELTAS[i][0];
+                if (!IN_BOARD[dst]) continue;
+                const target = board[dst];
+                if (!target) {
+                  if (!capturesOnly) moveBuf[base + count++] = src | (dst << 8);
+                } else if ((target & ownTag) === 0) {
+                  moveBuf[base + count++] = src | (dst << 8) | (target << 16);
+                }
+              }
+            } else if (type === 6) {
+              const fwd = s === 0 ? (src - 16) : (src + 16);
+              if (IN_BOARD[fwd]) {
+                const target = board[fwd];
+                if (!target) {
+                  if (!capturesOnly) moveBuf[base + count++] = src | (fwd << 8);
+                } else if ((target & ownTag) === 0) {
+                  moveBuf[base + count++] = src | (fwd << 8) | (target << 16);
+                }
+              }
+              if ((s === 0 && r <= 7) || (s === 1 && r >= 8)) {
+                for (let sideStep = -1; sideStep <= 1; sideStep += 2) {
+                  const dst = src + sideStep;
+                  if (!IN_BOARD[dst]) continue;
+                  const target = board[dst];
+                  if (!target) {
+                    if (!capturesOnly) moveBuf[base + count++] = src | (dst << 8);
+                  } else if ((target & ownTag) === 0) {
+                    moveBuf[base + count++] = src | (dst << 8) | (target << 16);
+                  }
+                }
+              }
+            } else if (type === 2) {
+              for (let i = 0; i < 4; i++) {
+                const dst = src + ELEPHANT_DELTAS[i];
+                if (!IN_BOARD[dst]) continue;
+                if (s === 0 ? (dst < 0x80) : (dst >= 0x80)) continue;
+                if (board[src + ELEPHANT_EYES[i]] !== 0) continue;
+                const target = board[dst];
+                if (!target) {
+                  if (!capturesOnly) moveBuf[base + count++] = src | (dst << 8);
+                } else if ((target & ownTag) === 0) {
+                  moveBuf[base + count++] = src | (dst << 8) | (target << 16);
+                }
+              }
+            } else if (type === 1) {
+              for (let i = 0; i < 4; i++) {
+                const dst = src + ADVISOR_DELTAS[i];
+                if (!IN_FORT[dst]) continue;
+                const target = board[dst];
+                if (!target) {
+                  if (!capturesOnly) moveBuf[base + count++] = src | (dst << 8);
+                } else if ((target & ownTag) === 0) {
+                  moveBuf[base + count++] = src | (dst << 8) | (target << 16);
+                }
+              }
+            } else {
+              for (let i = 0; i < 4; i++) {
+                const dst = src + KING_DELTAS[i];
+                if (!IN_FORT[dst]) continue;
+                const target = board[dst];
+                if (!target) {
+                  if (!capturesOnly) moveBuf[base + count++] = src | (dst << 8);
+                } else if ((target & ownTag) === 0) {
+                  moveBuf[base + count++] = src | (dst << 8) | (target << 16);
+                }
+              }
+            }
+          }
+        }
+        return count;
+      }
+
+      function evaluate() {
+        const phase = phaseCount > 32 ? 32 : (phaseCount < 0 ? 0 : phaseCount);
+        let redVal = ((mgScore[0] * phase + egScore[0] * (32 - phase)) >> 5);
+        let blkVal = ((mgScore[1] * phase + egScore[1] * (32 - phase)) >> 5);
+
+        let redAdv = 0, redEle = 0, blkAdv = 0, blkEle = 0;
+        let redMajor = 0, blkMajor = 0;
+        let redAttackUnits = 0, blkAttackUnits = 0;
+
+        const rKing = kingSq[0], bKing = kingSq[1];
+        const rKingRow = rKing >> 4, rKingCol = rKing & 15;
+        const bKingRow = bKing >> 4, bKingCol = bKing & 15;
+
+        for (let r = 3; r <= 12; r++) {
+          const rowOff = r << 4;
+          for (let c = 3; c <= 11; c++) {
+            const sq = rowOff + c;
+            const pc = board[sq];
+            if (!pc) continue;
+            const isRed = (pc & 8) !== 0;
+            const type = pc & 7;
+
+            if (type === 1) { if (isRed) redAdv++; else blkAdv++; }
+            else if (type === 2) { if (isRed) redEle++; else blkEle++; }
+            else if (type === 4) {
+              if (isRed) {
+                redMajor += 2;
+                if (r <= 5) redAttackUnits += 3;
+                if (r === 4) redVal += 24;
+                if (c === 6 || c === 8) redVal += 10;
+              } else {
+                blkMajor += 2;
+                if (r >= 10) blkAttackUnits += 3;
+                if (r === 11) blkVal += 24;
+                if (c === 6 || c === 8) blkVal += 10;
+              }
+              let mob = 0;
+              for (let d = 0; d < 4; d++) {
+                const delta = KING_DELTAS[d];
+                let s2 = sq + delta;
+                while (IN_BOARD[s2]) {
+                  mob++;
+                  if (board[s2]) break;
+                  s2 += delta;
+                }
+              }
+              const bonus = (mob - 6) * 4;
+              if (isRed) redVal += bonus; else blkVal += bonus;
+            } else if (type === 3) {
+              if (isRed) {
+                redMajor += 1;
+                const distK = Math.abs(r - bKingRow) + Math.abs(c - bKingCol);
+                if (distK <= 3) { redAttackUnits += 2; redVal += 22; }
+              } else {
+                blkMajor += 1;
+                const distK = Math.abs(r - rKingRow) + Math.abs(c - rKingCol);
+                if (distK <= 3) { blkAttackUnits += 2; blkVal += 22; }
+              }
+              let freeLegs = 0;
+              if (board[sq - 16] === 0) freeLegs++;
+              if (board[sq + 16] === 0) freeLegs++;
+              if (board[sq - 1] === 0) freeLegs++;
+              if (board[sq + 1] === 0) freeLegs++;
+              const legBonus = (freeLegs - 2) * 9;
+              if (isRed) redVal += legBonus; else blkVal += legBonus;
+            } else if (type === 5) {
+              if (isRed) {
+                redMajor += 1;
+                if (c === bKingCol && sq > bKing) {
+                  let screens = 0;
+                  for (let s2 = sq - 16; s2 > bKing; s2 -= 16) if (board[s2]) screens++;
+                  if (screens === 0) { redVal += 54; redAttackUnits += 3; }
+                  else if (screens === 1) { redVal += 38; redAttackUnits += 2; }
+                  else if (screens === 2) { redVal += 24; redAttackUnits += 1; }
+                }
+                if (r === bKingRow) { redVal += 16; redAttackUnits += 1; }
+              } else {
+                blkMajor += 1;
+                if (c === rKingCol && sq < rKing) {
+                  let screens = 0;
+                  for (let s2 = sq + 16; s2 < rKing; s2 += 16) if (board[s2]) screens++;
+                  if (screens === 0) { blkVal += 54; blkAttackUnits += 3; }
+                  else if (screens === 1) { blkVal += 38; blkAttackUnits += 2; }
+                  else if (screens === 2) { blkVal += 24; blkAttackUnits += 1; }
+                }
+                if (r === rKingRow) { blkVal += 16; blkAttackUnits += 1; }
+              }
+            } else if (type === 6) {
+              if (isRed && r <= 7) {
+                if (board[sq + 1] === 14) redVal += 24;
+                const distK = Math.abs(r - bKingRow) + Math.abs(c - bKingCol);
+                if (distK <= 2) { redVal += 26; redAttackUnits += 2; }
+              } else if (!isRed && r >= 8) {
+                if (board[sq + 1] === 22) blkVal += 24;
+                const distK = Math.abs(r - rKingRow) + Math.abs(c - rKingCol);
+                if (distK <= 2) { blkVal += 26; blkAttackUnits += 2; }
+              }
+            }
+          }
+        }
+
+        const redShieldMissing = (2 - redAdv) * 2 + (2 - redEle);
+        const blkShieldMissing = (2 - blkAdv) * 2 + (2 - blkEle);
+
+        if (redAdv === 2) redVal += 32 + blkMajor * 4;
+        if (redEle === 2) redVal += 24 + blkMajor * 3;
+        if (blkAdv === 2) blkVal += 32 + redMajor * 4;
+        if (blkEle === 2) blkVal += 24 + redMajor * 3;
+
+        if (redAttackUnits >= 3) {
+          redVal += Math.min(260, (redAttackUnits * redAttackUnits * (2 + blkShieldMissing)) >> 2);
+        }
+        if (blkAttackUnits >= 3) {
+          blkVal += Math.min(260, (blkAttackUnits * blkAttackUnits * (2 + redShieldMissing)) >> 2);
+        }
+
+        const diff = redVal - blkVal;
+        return (side === 0 ? diff : -diff) + 12;
+      }
+
+      function countRepetition() {
+        let reps = 0;
+        for (let i = histPly - 2; i >= 0 && i >= histPly - 24; i -= 2) {
+          if (histHashLo[i] === hashLo && histHashHi[i] === hashHi) reps++;
+        }
+        return reps;
+      }
+
+      function updateQuietStats(ply, bestMv, prevMove, depth, quietCount) {
+        if (killer1[ply] !== bestMv) {
+          killer2[ply] = killer1[ply];
+          killer1[ply] = bestMv;
+        }
+        if (prevMove) counterMoves[prevMove & 0xFFFF] = bestMv;
+
+        const bonus = Math.min(1600, depth * depth * 12);
+        const histSide = history[side];
+        const bestIdx = bestMv & 0xFFFF;
+        histSide[bestIdx] += bonus - ((histSide[bestIdx] * bonus) >> 14);
+
+        const qBase = ply << 6;
+        for (let i = 0; i < quietCount; i++) {
+          const qMv = quietTried[qBase + i];
+          if (qMv === bestMv) continue;
+          const qIdx = qMv & 0xFFFF;
+          histSide[qIdx] -= bonus + ((histSide[qIdx] * bonus) >> 14);
+        }
+      }
+
+      function scoreMoves(ply, count, ttBest, prevMove) {
+        const base = ply << 7;
+        const k1 = killer1[ply], k2 = killer2[ply];
+        const cm = prevMove ? counterMoves[prevMove & 0xFFFF] : 0;
+        const histSide = history[side];
+        const oppSide = 1 - side;
+
+        for (let i = 0; i < count; i++) {
+          const mv = moveBuf[base + i];
+          if (mv === ttBest) {
+            scoreBuf[base + i] = 30000000;
+          } else {
+            const cap = (mv >> 16) & 0xFF;
+            if (cap) {
+              const attType = board[mv & 0xFF] & 7;
+              const vicType = cap & 7;
+              const gain = PIECE_SEE_VAL[vicType] - PIECE_SEE_VAL[attType];
+              if (gain >= -30) {
+                scoreBuf[base + i] = 20000000 + MVV_VAL[vicType] * 16 - MVV_VAL[attType];
+              } else {
+                const dst = (mv >> 8) & 0xFF;
+                if (!isSquareAttackedBy(dst, oppSide)) {
+                  scoreBuf[base + i] = 19000000 + MVV_VAL[vicType] * 16 - MVV_VAL[attType];
+                } else {
+                  scoreBuf[base + i] = 2000000 + gain;
+                }
+              }
+            } else if (mv === k1) {
+              scoreBuf[base + i] = 15000000;
+            } else if (mv === k2) {
+              scoreBuf[base + i] = 14000000;
+            } else if (mv === cm) {
+              scoreBuf[base + i] = 13000000;
+            } else {
+              scoreBuf[base + i] = 5000000 + histSide[mv & 0xFFFF];
+            }
+          }
+        }
+      }
+
+      function pickMove(ply, idx, count) {
+        const base = ply << 7;
+        let bestIdx = idx, bestScore = scoreBuf[base + idx];
+        for (let i = idx + 1; i < count; i++) {
+          if (scoreBuf[base + i] > bestScore) { bestScore = scoreBuf[base + i]; bestIdx = i; }
+        }
+        if (bestIdx !== idx) {
+          const tmpMv = moveBuf[base + idx]; moveBuf[base + idx] = moveBuf[base + bestIdx]; moveBuf[base + bestIdx] = tmpMv;
+          const tmpSc = scoreBuf[base + idx]; scoreBuf[base + idx] = scoreBuf[base + bestIdx]; scoreBuf[base + bestIdx] = tmpSc;
+        }
+        return moveBuf[base + idx];
+      }
+
+      function probeTT(hashLoVal, hashHiVal) {
+        const base = (hashLoVal & TT_MASK) << 1;
+        if (ttFlag[base] !== 0 && ttLock[base] === hashHiVal) return base;
+        if (ttFlag[base + 1] !== 0 && ttLock[base + 1] === hashHiVal) return base + 1;
+        return -1;
+      }
+
+      function storeTT(hashLoVal, hashHiVal, mv, score, depth, flag) {
+        const base = (hashLoVal & TT_MASK) << 1;
+        let target = base + 1;
+        if (ttFlag[base] === 0 || ttLock[base] === hashHiVal || ttGen[base] !== searchGen || depth >= ttDepth[base]) {
+          target = base;
+        }
+        if (mv || ttLock[target] !== hashHiVal) ttMove[target] = mv;
+        ttLock[target] = hashHiVal;
+        ttScore[target] = score;
+        ttDepth[target] = depth;
+        ttFlag[target] = flag;
+        ttGen[target] = searchGen;
+      }
+
+      let nodes = 0, stopSearch = false, endTime = 0;
+
+      function quiesce(alpha, beta, ply) {
+        nodes++;
+        if ((nodes & 2047) === 0 && Date.now() >= endTime) { stopSearch = true; return 0; }
+        if (ply >= MAX_PLY - 2) return evaluate();
+
+        const inChk = inCheck(side);
+        let standPat = -INF;
+        if (!inChk) {
+          standPat = evaluate();
+          if (standPat >= beta) return beta;
+          if (standPat > alpha) alpha = standPat;
+        }
+
+        const count = genMoves(ply, !inChk);
+        scoreMoves(ply, count, 0, 0);
+        let legalMoves = 0;
+
+        for (let i = 0; i < count; i++) {
+          const mv = pickMove(ply, i, count);
+          if (!inChk) {
+            const cap = (mv >> 16) & 0xFF;
+            if (cap && standPat + PIECE_SEE_VAL[cap & 7] + 160 < alpha) continue;
+          }
+          if (!makeMove(mv)) continue;
+          legalMoves++;
+          const score = -quiesce(-beta, -alpha, ply + 1);
+          unmakeMove();
+          if (stopSearch) return 0;
+          if (score >= beta) return beta;
+          if (score > alpha) alpha = score;
+        }
+        if (inChk && legalMoves === 0) return -MATE_SCORE + ply;
+        return alpha;
+      }
+
+      function alphaBeta(depth, alpha, beta, ply, allowNull, prevMove, skipMove) {
+        const inChk = inCheck(side);
+        if (ply > 0 && countRepetition() >= 1) {
+          if (inChk) return 850;
+          return side === rootSide ? -25 : 25;
+        }
+        if (inChk) depth++;
+        if (depth <= 0) return quiesce(alpha, beta, ply);
+
+        nodes++;
+        if ((nodes & 2047) === 0 && Date.now() >= endTime) { stopSearch = true; return 0; }
+        if (ply >= MAX_PLY - 2) return evaluate();
+
+        const isPV = (beta - alpha) > 1;
+        const origAlpha = alpha;
+
+        if (ply > 0) {
+          const mAlpha = Math.max(alpha, -MATE_SCORE + ply);
+          const mBeta = Math.min(beta, MATE_SCORE - ply - 1);
+          if (mAlpha >= mBeta) return mAlpha;
+        }
+
+        let ttBest = 0;
+        const ttSlot = skipMove ? -1 : probeTT(hashLo, hashHi);
+        if (ttSlot !== -1) {
+          ttBest = ttMove[ttSlot];
+          if (!isPV && ttDepth[ttSlot] >= depth) {
+            let sc = ttScore[ttSlot];
+            if (sc > MATE_SCORE - 200) sc -= ply;
+            else if (sc < -MATE_SCORE + 200) sc += ply;
+            const fl = ttFlag[ttSlot];
+            if (fl === TT_EXACT) return sc;
+            if (fl === TT_ALPHA && sc <= alpha) return alpha;
+            if (fl === TT_BETA && sc >= beta) return beta;
+          }
+        } else if (depth >= 5 && !skipMove) {
+          depth--;
+        }
+
+        let staticEval = 0;
+        let mateThreat = false;
+        if (!inChk) {
+          staticEval = evaluate();
+          if (!isPV && !skipMove) {
+            if (depth === 1 && staticEval + 260 <= alpha) {
+              return quiesce(alpha, beta, ply);
+            }
+            if (depth <= 3 && staticEval - 90 * depth >= beta && Math.abs(beta) < MATE_SCORE - 200) {
+              return staticEval - 90 * depth;
+            }
+            if (allowNull && depth >= 3 && phaseCount >= 4 && staticEval >= beta - 20) {
+              const R = depth >= 6 ? 3 : 2;
+              makeNullMove();
+              const nullScore = -alphaBeta(depth - 1 - R, -beta, -beta + 1, ply + 1, false, 0, 0);
+              unmakeNullMove();
+              if (stopSearch) return 0;
+              if (nullScore >= beta) return nullScore >= MATE_SCORE - 200 ? beta : nullScore;
+              if (nullScore <= -MATE_SCORE + 200) mateThreat = true;
+            }
+          }
+        }
+
+        const count = genMoves(ply, false);
+        scoreMoves(ply, count, ttBest, prevMove);
+
+        let bestScore = -INF, bestMove = 0, legalMoves = 0, quietCount = 0;
+        const qBase = ply << 6;
+
+        for (let i = 0; i < count; i++) {
+          const mv = pickMove(ply, i, count);
+          if (mv === skipMove) continue;
+          if (!makeMove(mv)) continue;
+          legalMoves++;
+
+          const isCap = (mv >> 16) !== 0;
+          const givesChk = inCheck(side);
+
+          // Safe Futility Pruning (never prunes checks, captures, or PV moves)
+          if (!isPV && !inChk && !givesChk && !mateThreat && depth <= 2 && legalMoves > 4 && !isCap && Math.abs(alpha) < MATE_SCORE - 200) {
+            if (staticEval + 140 * depth < alpha) {
+              unmakeMove();
+              continue;
+            }
+          }
+
+          let score;
+          if (legalMoves === 1) {
+            score = -alphaBeta(depth - 1, -beta, -alpha, ply + 1, true, mv, 0);
+          } else {
+            let reduction = 0;
+            if (depth >= 3 && legalMoves > 3 && !isCap && !inChk && !givesChk && !mateThreat) {
+              reduction = LMR_TABLE[Math.min(63, depth)][Math.min(127, legalMoves)];
+              if (isPV && reduction > 0) reduction--;
+              if (mv === killer1[ply] || mv === killer2[ply]) reduction = Math.max(0, reduction - 1);
+            }
+            score = -alphaBeta(depth - 1 - reduction, -alpha - 1, -alpha, ply + 1, true, mv, 0);
+            if (score > alpha && reduction > 0 && !stopSearch) {
+              score = -alphaBeta(depth - 1, -alpha - 1, -alpha, ply + 1, true, mv, 0);
+            }
+            if (score > alpha && score < beta && !stopSearch) {
+              score = -alphaBeta(depth - 1, -beta, -alpha, ply + 1, true, mv, 0);
+            }
+          }
+
+          unmakeMove();
+          if (stopSearch) return 0;
+
+          if (!isCap && quietCount < 64) {
+            quietTried[qBase + quietCount++] = mv;
+          }
+
+          if (score > bestScore) {
+            bestScore = score;
+            bestMove = mv;
+            if (score > alpha) {
+              alpha = score;
+              if (alpha >= beta) {
+                if (!isCap) updateQuietStats(ply, mv, prevMove, depth, quietCount);
+                break;
+              }
+            }
+          }
+        }
+
+        if (legalMoves === 0) return skipMove ? alpha : (-MATE_SCORE + ply);
+
+        if (!stopSearch && !skipMove) {
+          let storeScore = bestScore;
+          if (storeScore > MATE_SCORE - 200) storeScore += ply;
+          else if (storeScore < -MATE_SCORE + 200) storeScore -= ply;
+          const flag = bestScore <= origAlpha ? TT_ALPHA : (bestScore >= beta ? TT_BETA : TT_EXACT);
+          storeTT(hashLo, hashHi, bestMove, storeScore, depth, flag);
+        }
+        return bestScore;
+      }
+
+      function extractPV(maxLen) {
+        const len = maxLen || 8;
+        const pv = [], pushed = [];
+        for (let i = 0; i < len; i++) {
+          const slot = probeTT(hashLo, hashHi);
+          if (slot === -1) break;
+          const mv = ttMove[slot];
+          if (!mv) break;
+          const cnt = genMoves(0, false);
+          let found = false;
+          for (let k = 0; k < cnt; k++) if (moveBuf[k] === mv) { found = true; break; }
+          if (!found || !makeMove(mv)) break;
+          pv.push(mv);
+          pushed.push(mv);
+        }
+        for (let i = pushed.length - 1; i >= 0; i--) unmakeMove();
+        return pv;
+      }
+
+      function moveToUCCI(mv) {
+        if (!mv) return 'none';
+        const sr = ((mv & 0xFF) >> 4) - 3;
+        const sc = ((mv & 0xFF) & 15) - 3;
+        const dr = (((mv >> 8) & 0xFF) >> 4) - 3;
+        const dc = (((mv >> 8) & 0xFF) & 15) - 3;
+        return String.fromCharCode(97 + sc) + (9 - sr) + String.fromCharCode(97 + dc) + (9 - dr);
+      }
+
+      function mirrorUCCI(u) {
+        const sc = 8 - (u.charCodeAt(0) - 97);
+        const dc = 8 - (u.charCodeAt(2) - 97);
+        return String.fromCharCode(97 + sc) + u[1] + String.fromCharCode(97 + dc) + u[3];
+      }
+
+      function findMoveByUCCI(u) {
+        const cnt = genMoves(0, false);
+        for (let i = 0; i < cnt; i++) {
+          const mv = moveBuf[i];
+          if (moveToUCCI(mv) === u && makeMove(mv)) {
+            unmakeMove();
+            return mv;
+          }
+        }
+        return 0;
+      }
+
+      const VN_PIECE = ['Tg', 'S', 'T', 'M', 'X', 'P', 'B'];
+      function moveToVN(mv) {
+        const src = mv & 0xFF;
+        const dst = (mv >> 8) & 0xFF;
+        const pc = board[src];
+        if (!pc) return moveToUCCI(mv);
+        const s = (pc & 16) ? 1 : 0;
+        const type = pc & 7;
+        const sr = (src >> 4) - 3, sc = (src & 15) - 3;
+        const dr = (dst >> 4) - 3, dc = (dst & 15) - 3;
+        const srcFile = s === 0 ? (9 - sc) : (sc + 1);
+        const dstFile = s === 0 ? (9 - dc) : (dc + 1);
+
+        let sameFileOtherRow = -1;
+        for (let r = 0; r < 10; r++) {
+          if (r === sr) continue;
+          if (board[((r + 3) << 4) + (sc + 3)] === pc) {
+            sameFileOtherRow = r;
+            break;
+          }
+        }
+
+        let prefix = VN_PIECE[type] + srcFile;
+        if (sameFileOtherRow !== -1 && type >= 3) {
+          const isFront = s === 0 ? (sr < sameFileOtherRow) : (sr > sameFileOtherRow);
+          prefix = VN_PIECE[type] + (isFront ? 't' : 's');
+        }
+
+        if (sr === dr) return prefix + '-' + dstFile;
+        const isAdvance = s === 0 ? (dr < sr) : (dr > sr);
+        const dir = isAdvance ? '.' : '/';
+        const isDiag = (type === 1 || type === 2 || type === 3);
+        const val = isDiag ? dstFile : Math.abs(dr - sr);
+        return prefix + dir + val;
+      }
+
+      function formatPVasVN(pv) {
+        const list = [];
+        const pushed = [];
+        for (let i = 0; i < pv.length; i++) {
+          const mv = pv[i];
+          const vn = moveToVN(mv);
+          if (!makeMove(mv)) break;
+          list.push(vn);
+          pushed.push(mv);
+        }
+        for (let i = pushed.length - 1; i >= 0; i--) unmakeMove();
+        return list;
+      }
+
+      // Expanded Grandmaster Opening Book (Mirrored both wings automatically)
+      const BOOK_LINES = [
+        { name: 'Trung Pháo đối Bình Phong Mã (Tam Binh)', weight: 32, moves: 'h2e2 h9g7 h0g2 b9c7 i0h0 a9b9 g3g4 c6c5 g2f4 i9h9' },
+        { name: 'Trung Pháo Thất Binh đối Bình Phong Mã', weight: 30, moves: 'h2e2 h9g7 h0g2 i9h9 i0h0 b9c7 c3c4 c6c5 b0c2 c9e7' },
+        { name: 'Ngũ Thất Pháo đối Bình Phong Mã', weight: 26, moves: 'h2e2 h9g7 h0g2 i9h9 i0h0 b9c7 c3c4 c6c5 b2c2 a9b9 b0a2' },
+        { name: 'Ngũ Bát Pháo đối Bình Phong Mã', weight: 18, moves: 'h2e2 h9g7 h0g2 b9c7 i0h0 i9h9 b2b4 c6c5 b0c2 g9e7' },
+        { name: 'Trung Pháo Cấp Tiến Trung Binh', weight: 24, moves: 'h2e2 h9g7 h0g2 b9c7 i0h0 g6g5 e3e4 g9e7 e4e5 g7f5' },
+        { name: 'Trung Pháo Tuần Hà Pháo', weight: 20, moves: 'h2e2 h9g7 h0g2 b9c7 i0h0 i9h9 b2b4 c6c5 b4f4 g9e7' },
+        { name: 'Thuận Pháo Trực Xe đối Hoành Xe', weight: 25, moves: 'h2e2 h7e7 h0g2 h9g7 i0h0 i9i8 b0c2 i8d8 a0b0 b9c7' },
+        { name: 'Thuận Pháo Hoành Xe đối Trực Xe', weight: 20, moves: 'h2e2 h7e7 h0g2 h9g7 i0i1 i9h9 i1d1 b9c7 d1d6 a9b9' },
+        { name: 'Nghịch Pháo Cục', weight: 18, moves: 'h2e2 b7e7 h0g2 h9g7 i0h0 b9a7 c3c4 a9b9 b0c2 i9h9' },
+        { name: 'Trung Pháo đối Phản Cung Mã', weight: 24, moves: 'h2e2 b9c7 h0g2 h7d7 b0c2 h9g7 c3c4 g9e7 i0h0 i9h9' },
+        { name: 'Trung Pháo đối Đơn Đề Mã', weight: 16, moves: 'h2e2 b9c7 h0g2 h9i7 i0h0 i9h9 c3c4 d9e8 b0c2 h7f7' },
+        { name: 'Tiên Nhân Chỉ Lộ đối Tốt Đế Pháo', weight: 25, moves: 'g3g4 h7g7 h2e2 b9c7 h0g2 g9e7 i0h0 h9i7 c3c4 i9h9' },
+        { name: 'Tiên Nhân Chỉ Lộ đối Đối Binh Cục', weight: 22, moves: 'g3g4 c6c5 g0e2 h9g7 h0g2 b9c7 b2d2 g9e7 i0h0 i9h9' },
+        { name: 'Phi Tượng Cục đối Tả Trung Pháo', weight: 22, moves: 'g0e2 b7e7 h0g2 b9c7 i0h0 a9b9 c3c4 h9g7 b2d2 i9h9' },
+        { name: 'Phi Tượng Cục đối Quá Cung Pháo', weight: 18, moves: 'g0e2 h7d7 h0g2 h9g7 i0h0 i9h9 c3c4 b9c7 b0c2 a9b9' },
+        { name: 'Quá Cung Pháo đối Bình Phong Mã', weight: 22, moves: 'h2d2 h9g7 h0g2 b9c7 i0h0 i9h9 c3c4 g6g5 b0c2 g9e7' },
+        { name: 'Khởi Mã Cục chuyển Bình Phong', weight: 18, moves: 'h0g2 c6c5 c3c4 h9g7 g0e2 b9c7 b0c2 i9h9 i0h0 a9b9' }
+      ];
+
+      const bookMap = new Map();
+      const posOpeningName = new Map();
+      (function buildBook() {
+        for (let idx = 0; idx < BOOK_LINES.length; idx++) {
+          const entry = BOOK_LINES[idx];
+          const seqOrig = entry.moves.trim().split(/\s+/);
+          const seqMirr = seqOrig.map(mirrorUCCI);
+          const pair = [seqOrig, seqMirr];
+          for (let v = 0; v < 2; v++) {
+            const seq = pair[v];
+            loadFEN(START_FEN);
+            for (let i = 0; i < seq.length; i++) {
+              const key = hashLo + ':' + hashHi;
+              const mv = findMoveByUCCI(seq[i]);
+              if (!mv) break;
+              let arr = bookMap.get(key);
+              if (!arr) { arr = []; bookMap.set(key, arr); }
+              if (!arr.some(x => x.mv === mv)) {
+                arr.push({ mv, weight: entry.weight, name: entry.name });
+              }
+              makeMove(mv);
+              posOpeningName.set(hashLo + ':' + hashHi, entry.name);
+            }
+          }
+        }
+        loadFEN(START_FEN);
+      })();
+
+      function detectOpeningName() {
+        return posOpeningName.get(hashLo + ':' + hashHi) || null;
+      }
+
+      function probeBook(useVariety) {
+        const key = hashLo + ':' + hashHi;
+        const arr = bookMap.get(key);
+        if (!arr || arr.length === 0) return null;
+        if (!useVariety) {
+          let best = arr[0];
+          for (let i = 1; i < arr.length; i++) if (arr[i].weight > best.weight) best = arr[i];
+          return best;
+        }
+        let total = 0;
+        for (let i = 0; i < arr.length; i++) total += arr[i].weight;
+        let pick = Math.random() * total;
+        for (let i = 0; i < arr.length; i++) {
+          pick -= arr[i].weight;
+          if (pick <= 0) return arr[i];
+        }
+        return arr[0];
+      }
+
+      function getLegalMoves() {
+        const cnt = genMoves(0, false);
+        const list = [];
+        for (let i = 0; i < cnt; i++) {
+          const mv = moveBuf[i];
+          if (makeMove(mv)) {
+            list.push(mv);
+            unmakeMove();
+          }
+        }
+        return list;
+      }
+
+      function syncPosition(fen, ucciHistory) {
+        if (!loadFEN(fen)) loadFEN(START_FEN);
+        if (Array.isArray(ucciHistory)) {
+          for (let i = 0; i < ucciHistory.length; i++) {
+            const mv = findMoveByUCCI(ucciHistory[i]);
+            if (mv) makeMove(mv);
+          }
+        }
+      }
+
+      function searchBestMove(options, onProgress) {
+        const maxTimeMs = options.maxTimeMs || 3000;
+        const maxDepth = options.maxDepth || 16;
+        const useBook = options.useBook !== false;
+        const noiseCp = options.noiseCp || 0;
+
+        if (useBook) {
+          const b = probeBook(true);
+          if (b) {
+            const vnMove = moveToVN(b.mv);
+            return {
+              bestMove: b.mv,
+              bestUCCI: moveToUCCI(b.mv),
+              score: 28,
+              depth: 0,
+              nodes: 1,
+              nps: 0,
+              elapsedMs: 2,
+              pvVN: [vnMove + ' (Sách Khai Cuộc ĐKT)'],
+              bookName: b.name
+            };
+          }
+        }
+
+        nodes = 0;
+        stopSearch = false;
+        rootSide = side;
+        searchGen = (searchGen + 1) & 0xFF;
+        const startTime = Date.now();
+        endTime = startTime + maxTimeMs;
+
+        const legalRoot = getLegalMoves();
+        if (legalRoot.length === 0) {
+          return { bestMove: 0, bestUCCI: 'none', score: -MATE_SCORE, depth: 0, nodes: 0, nps: 0, elapsedMs: 1, pvVN: [] };
+        }
+        if (legalRoot.length === 1) {
+          const only = legalRoot[0];
+          return {
+            bestMove: only,
+            bestUCCI: moveToUCCI(only),
+            score: evaluate(),
+            depth: 1,
+            nodes: 1,
+            nps: 1000,
+            elapsedMs: 1,
+            pvVN: [moveToVN(only)]
+          };
+        }
+
+        if (noiseCp > 0 && maxDepth <= 3) {
+          const scored = [];
+          for (let i = 0; i < legalRoot.length; i++) {
+            const mv = legalRoot[i];
+            makeMove(mv);
+            const sc = -alphaBeta(2, -INF, INF, 1, false, mv, 0) + Math.round((Math.random() - 0.5) * noiseCp);
+            unmakeMove();
+            scored.push({ mv, sc });
+          }
+          scored.sort((a, b) => b.sc - a.sc);
+          const pick = scored[0];
+          const elapsed = Math.max(1, Date.now() - startTime);
+          return {
+            bestMove: pick.mv,
+            bestUCCI: moveToUCCI(pick.mv),
+            score: pick.sc,
+            depth: 3,
+            nodes,
+            nps: Math.round((nodes * 1000) / elapsed),
+            elapsedMs: elapsed,
+            pvVN: [moveToVN(pick.mv)]
+          };
+        }
+
+        let bestMove = legalRoot[0];
+        let bestScore = 0;
+        let completedDepth = 0;
+        let pv = [bestMove];
+
+        for (let d = 1; d <= maxDepth; d++) {
+          let alpha = -INF, beta = INF, delta = 35;
+          if (d >= 4) {
+            alpha = Math.max(-INF, bestScore - delta);
+            beta = Math.min(INF, bestScore + delta);
+          }
+
+          let score = 0;
+          while (true) {
+            score = alphaBeta(d, alpha, beta, 0, true, 0, 0);
+            if (stopSearch) break;
+            if (score <= alpha) { alpha = Math.max(-INF, alpha - delta); delta *= 2; }
+            else if (score >= beta) { beta = Math.min(INF, beta + delta); delta *= 2; }
+            else break;
+          }
+
+          if (stopSearch) break;
+
+          const slot = probeTT(hashLo, hashHi);
+          if (slot !== -1 && ttMove[slot]) bestMove = ttMove[slot];
+          bestScore = score;
+          completedDepth = d;
+          pv = extractPV(8);
+          if (pv.length > 0) bestMove = pv[0];
+
+          const elapsed = Math.max(1, Date.now() - startTime);
+          if (onProgress) {
+            onProgress({
+              depth: completedDepth,
+              score: bestScore,
+              nodes,
+              nps: Math.round((nodes * 1000) / elapsed),
+              elapsedMs: elapsed,
+              bestUCCI: moveToUCCI(bestMove),
+              pvVN: formatPVasVN(pv)
+            });
+          }
+
+          if (Math.abs(bestScore) > MATE_SCORE - 100) break;
+          if (elapsed > maxTimeMs * 0.58) break;
+        }
+
+        const totalMs = Math.max(1, Date.now() - startTime);
+        return {
+          bestMove,
+          bestUCCI: moveToUCCI(bestMove),
+          score: bestScore,
+          depth: completedDepth,
+          nodes,
+          nps: Math.round((nodes * 1000) / totalMs),
+          elapsedMs: totalMs,
+          pvVN: formatPVasVN(pv)
+        };
+      }
+
+      // Multi-PV Auto-Coach ("Tự Động Tự Chỉ"): Finds Top #1, Top #2 & Opponent Threat!
+      function analyzeCoach(maxTimeMs, maxDepth, onProgress) {
+        const budget = maxTimeMs || 1100;
+        const primary = searchBestMove({ maxTimeMs: Math.round(budget * 0.64), maxDepth: maxDepth || 11, useBook: false }, onProgress);
+        if (!primary.bestMove) {
+          return { primary, secondUCCI: 'none', secondVN: '', secondScore: 0, threatUCCI: 'none', threatVN: '', threatScore: 0 };
+        }
+
+        // Find #2 Alternative Best Move
+        let secondMove = 0, secondScore = -INF;
+        const legal = getLegalMoves();
+        if (legal.length > 1) {
+          stopSearch = false;
+          endTime = Date.now() + Math.max(100, Math.round(budget * 0.22));
+          const altDepth = Math.max(2, Math.min((primary.depth || 6) - 2, 7));
+          for (let i = 0; i < legal.length; i++) {
+            const mv = legal[i];
+            if (mv === primary.bestMove) continue;
+            makeMove(mv);
+            const sc = -alphaBeta(altDepth - 1, -INF, -secondScore, 1, true, mv, 0);
+            unmakeMove();
+            if (stopSearch) break;
+            if (sc > secondScore) {
+              secondScore = sc;
+              secondMove = mv;
+            }
+          }
+        }
+
+        // Find Opponent's Immediate Tactical Threat if current player passes
+        let threatUCCI = 'none', threatVN = '', threatGain = 0;
+        if (!inCheck(side)) {
+          const baseOppEval = -evaluate();
+          makeNullMove();
+          const oppRes = searchBestMove({ maxTimeMs: Math.max(90, Math.round(budget * 0.14)), maxDepth: 5, useBook: false }, null);
+          if (oppRes && oppRes.bestMove) {
+            const gain = oppRes.score - baseOppEval;
+            if (oppRes.score >= MATE_SCORE - 200 || gain >= 165) {
+              threatUCCI = oppRes.bestUCCI;
+              threatVN = moveToVN(oppRes.bestMove);
+              threatGain = oppRes.score;
+            }
+          }
+          unmakeNullMove();
+        }
+
+        return {
+          primary,
+          secondUCCI: secondMove ? moveToUCCI(secondMove) : 'none',
+          secondVN: secondMove ? moveToVN(secondMove) : '',
+          secondScore,
+          threatUCCI,
+          threatVN,
+          threatScore: threatGain
+        };
+      }
+
+      loadFEN(START_FEN);
+
+      return {
+        START_FEN,
+        MATE_SCORE,
+        loadFEN,
+        toFEN,
+        clearTT,
+        makeMove,
+        unmakeMove,
+        inCheck,
+        evaluate,
+        countRepetition,
+        getLegalMoves,
+        moveToUCCI,
+        findMoveByUCCI,
+        moveToVN,
+        detectOpeningName,
+        syncPosition,
+        searchBestMove,
+        analyzeCoach,
+        getSide: () => side,
+        getBoard: () => board,
+        getKingSq: (s) => kingSq[s]
+      };
+    }
+
+    // =========================================================================
+    // 2. WEB WORKER MULTI-THREADING + FALLBACK
+    // =========================================================================
+    function workerBootstrap(engineFactory) {
+      const engine = engineFactory();
+      self.onmessage = function (ev) {
+        const msg = ev.data || {};
+        if (msg.type === 'ping') {
+          self.postMessage({ type: 'ready' });
+        } else if (msg.type === 'clear') {
+          engine.clearTT();
+        } else if (msg.type === 'search') {
+          engine.syncPosition(msg.baseFen, msg.ucciMoves);
+          const result = engine.searchBestMove(msg.options || {}, function (progress) {
+            self.postMessage({ type: 'progress', jobId: msg.jobId, data: progress });
+          });
+          self.postMessage({ type: 'result', jobId: msg.jobId, data: result });
+        } else if (msg.type === 'coach') {
+          engine.syncPosition(msg.baseFen, msg.ucciMoves);
+          const coachData = engine.analyzeCoach(msg.maxTimeMs || 1050, msg.maxDepth || 11, function (progress) {
+            self.postMessage({ type: 'progress', jobId: msg.jobId, data: progress });
+          });
+          self.postMessage({ type: 'coachResult', jobId: msg.jobId, data: coachData });
+        }
+      };
+      self.postMessage({ type: 'ready' });
+    }
+
+    // =========================================================================
+    // 3. SYNTHESIZED HARDWOOD & GONG SOUND ENGINE (100% Offline Web Audio API)
+    // =========================================================================
+    const SoundFX = (function () {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureCtx() {
+        if (!enabled) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+        return ctx;
+      }
+
+      function playWoodClack(isCapture) {
+        const ac = ensureCtx();
+        if (!ac) return;
+        const now = ac.currentTime;
+        const bufferSize = Math.floor(ac.sampleRate * (isCapture ? 0.068 : 0.042));
+        const noiseBuffer = ac.createBuffer(1, bufferSize, ac.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.23));
+        }
+        const noise = ac.createBufferSource();
+        noise.buffer = noiseBuffer;
+
+        const filter = ac.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(isCapture ? 920 : 1280, now);
+        filter.Q.setValueAtTime(2.8, now);
+
+        const gain = ac.createGain();
+        gain.gain.setValueAtTime(isCapture ? 0.68 : 0.44, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + (isCapture ? 0.072 : 0.046));
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ac.destination);
+        noise.start(now);
+
+        const osc = ac.createOscillator();
+        const oscGain = ac.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(isCapture ? 235 : 330, now);
+        osc.frequency.exponentialRampToValueAtTime(isCapture ? 92 : 145, now + 0.055);
+        oscGain.gain.setValueAtTime(isCapture ? 0.5 : 0.32, now);
+        oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.062);
+        osc.connect(oscGain);
+        oscGain.connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + 0.066);
+      }
+
+      function playCheckAlert() {
+        const ac = ensureCtx();
+        if (!ac) return;
+        const now = ac.currentTime;
+        const freqs = [523.25, 659.25];
+        for (let i = 0; i < freqs.length; i++) {
+          const osc = ac.createOscillator();
+          const g = ac.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freqs[i], now + i * 0.065);
+          g.gain.setValueAtTime(0.22, now + i * 0.065);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.32);
+          osc.connect(g);
+          g.connect(ac.destination);
+          osc.start(now + i * 0.065);
+          osc.stop(now + i * 0.065 + 0.34);
+        }
+      }
+
+      function playVictoryFanfare(positive) {
+        const ac = ensureCtx();
+        if (!ac) return;
+        const now = ac.currentTime;
+        const notes = positive ? [440, 554.37, 659.25, 880] : [392, 349.23, 311.13, 261.63];
+        for (let i = 0; i < notes.length; i++) {
+          const osc = ac.createOscillator();
+          const g = ac.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(notes[i], now + i * 0.11);
+          g.gain.setValueAtTime(0.24, now + i * 0.11);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.42);
+          osc.connect(g);
+          g.connect(ac.destination);
+          osc.start(now + i * 0.11);
+          osc.stop(now + i * 0.11 + 0.45);
+        }
+      }
+
+      function playSelectTap() {
+        const ac = ensureCtx();
+        if (!ac) return;
+        const now = ac.currentTime;
+        const osc = ac.createOscillator();
+        const g = ac.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(640, now);
+        g.gain.setValueAtTime(0.08, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.024);
+        osc.connect(g);
+        g.connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + 0.028);
+      }
+
+      return {
+        unlock: ensureCtx,
+        move: () => playWoodClack(false),
+        capture: () => playWoodClack(true),
+        check: playCheckAlert,
+        gameOver: playVictoryFanfare,
+        select: playSelectTap,
+        toggle: () => { enabled = !enabled; return enabled; }
+      };
+    })();
+
+    // =========================================================================
+    
+    // =========================================================================
+    // NATIVE ANDROID ADMOB MONETIZATION BRIDGE (Active only inside Android App)
+    // =========================================================================
+    const NativeAdMobBridge = (function () {
+      let finishedGames = 0;
+      function hasNative() {
+        return typeof window !== 'undefined' && typeof window.NativeAdMob !== 'undefined' && window.NativeAdMob !== null;
+      }
+      function init() {
+        if (!hasNative()) return;
+        try {
+          if (window.NativeAdMob.isBannerEnabled && window.NativeAdMob.isBannerEnabled()) {
+            document.body.style.paddingBottom = '62px';
+          }
+        } catch (_) {}
+      }
+      function notifyMatchCompleted() {
+        finishedGames++;
+      }
+      function maybeShowInterstitialOnRematch() {
+        if (!hasNative()) return;
+        if (finishedGames > 0 && finishedGames % 2 === 0) {
+          try { window.NativeAdMob.showInterstitial(); } catch (_) {}
+        }
+      }
+      function triggerRewardedCoach(callbackFn) {
+        if (!hasNative()) {
+          callbackFn();
+          return;
+        }
+        window.__onAdMobRewardGranted = function () {
+          callbackFn();
+        };
+        try {
+          const shown = window.NativeAdMob.showRewarded();
+          if (!shown) callbackFn();
+        } catch (_) {
+          callbackFn();
+        }
+      }
+      return { init, notifyMatchCompleted, maybeShowInterstitialOnRematch, triggerRewardedCoach };
+    })();
+
+    // 4. LUXURY 3D CARVED PIECE SPRITE FACTORY (ZERO VIETNAMESE WORDS ON PIECES)
+    // =========================================================================
+    const PIECE_GLYPHS = {
+      8:  { han: '帥', role: 0 },
+      9:  { han: '仕', role: 1 },
+      10: { han: '相', role: 2 },
+      11: { han: '傌', role: 3 },
+      12: { han: '俥', role: 4 },
+      13: { han: '炮', role: 5 },
+      14: { han: '兵', role: 6 },
+      16: { han: '將', role: 0 },
+      17: { han: '士', role: 1 },
+      18: { han: '象', role: 2 },
+      19: { han: '馬', role: 3 },
+      20: { han: '車', role: 4 },
+      21: { han: '砲', role: 5 },
+      22: { han: '卒', role: 6 }
+    };
+
+    const PIECE_SKINS = [
+      { id: 'boxwood', name: 'Hoàng Dương' },
+      { id: 'ebony_gold', name: 'Hắc Đàn 24K' },
+      { id: 'white_jade', name: 'Bạch Ngọc' },
+      { id: 'royal_crest', name: 'Đồ Hình Cổ' }
+    ];
+
+    const BOARD_THEMES = [
+      {
+        name: 'Gỗ Hương',
+        boardBg1: '#e3b370',
+        boardBg2: '#c58940',
+        innerBg: '#ddb06c',
+        riverBg: 'rgba(124, 72, 20, 0.13)',
+        gridLine: '#48270e',
+        riverText: '#573012'
+      },
+      {
+        name: 'Ngọc Bích',
+        boardBg1: '#c8dfd3',
+        boardBg2: '#9abdb0',
+        innerBg: '#bdd8ca',
+        riverBg: 'rgba(22, 74, 60, 0.11)',
+        gridLine: '#1b3d33',
+        riverText: '#1b4539'
+      },
+      {
+        name: 'Hắc Kim',
+        boardBg1: '#2a2420',
+        boardBg2: '#181412',
+        innerBg: '#221d1a',
+        riverBg: 'rgba(218, 168, 84, 0.07)',
+        gridLine: '#c59648',
+        riverText: '#d4a656'
+      }
+    ];
+
+    // Vector Pictogram Renderer for Skin 3 ("Đồ Hình Cổ" — Pure Pictorial Emblems, Zero Text)
+    function drawRoyalPictogram(g, role, s, mainColor, accentColor) {
+      g.save();
+      g.strokeStyle = mainColor;
+      g.fillStyle = mainColor;
+      g.lineWidth = Math.max(1.8, s * 0.11);
+      g.lineCap = 'round';
+      g.lineJoin = 'round';
+
+      if (role === 0) {
+        // Imperial Crown (General)
+        g.beginPath();
+        g.moveTo(-s * 0.56, s * 0.36);
+        g.lineTo(-s * 0.66, -s * 0.24);
+        g.lineTo(-s * 0.28, s * 0.04);
+        g.lineTo(0, -s * 0.54);
+        g.lineTo(s * 0.28, s * 0.04);
+        g.lineTo(s * 0.66, -s * 0.24);
+        g.lineTo(s * 0.56, s * 0.36);
+        g.closePath();
+        g.fill();
+        g.strokeStyle = accentColor;
+        g.lineWidth = Math.max(1, s * 0.06);
+        g.stroke();
+        g.beginPath();
+        g.moveTo(-s * 0.58, s * 0.52);
+        g.lineTo(s * 0.58, s * 0.52);
+        g.strokeStyle = mainColor;
+        g.lineWidth = Math.max(2, s * 0.13);
+        g.stroke();
+      } else if (role === 1) {
+        // Palace Guard Shield & Crossed Blades (Advisor)
+        g.beginPath();
+        g.moveTo(-s * 0.52, -s * 0.52); g.lineTo(s * 0.52, s * 0.52);
+        g.moveTo(s * 0.52, -s * 0.52); g.lineTo(-s * 0.52, s * 0.52);
+        g.stroke();
+        g.beginPath();
+        g.moveTo(0, -s * 0.48);
+        g.lineTo(s * 0.4, -s * 0.2);
+        g.quadraticCurveTo(s * 0.38, s * 0.34, 0, s * 0.56);
+        g.quadraticCurveTo(-s * 0.38, s * 0.34, -s * 0.4, -s * 0.2);
+        g.closePath();
+        g.fill();
+        g.strokeStyle = accentColor;
+        g.lineWidth = Math.max(1.1, s * 0.06);
+        g.stroke();
+      } else if (role === 2) {
+        // War Elephant Silhouette
+        g.beginPath();
+        g.arc(-s * 0.08, -s * 0.06, s * 0.44, Math.PI * 0.95, Math.PI * 2.05);
+        g.lineTo(s * 0.46, -s * 0.12);
+        g.quadraticCurveTo(s * 0.62, s * 0.28, s * 0.38, s * 0.46);
+        g.lineTo(s * 0.26, s * 0.16);
+        g.lineTo(s * 0.24, s * 0.52);
+        g.lineTo(s * 0.02, s * 0.52);
+        g.lineTo(s * 0.02, s * 0.22);
+        g.lineTo(-s * 0.16, s * 0.22);
+        g.lineTo(-s * 0.16, s * 0.52);
+        g.lineTo(-s * 0.42, s * 0.52);
+        g.closePath();
+        g.fill();
+        // Tusk
+        g.strokeStyle = accentColor;
+        g.lineWidth = Math.max(1.5, s * 0.09);
+        g.beginPath();
+        g.moveTo(s * 0.32, s * 0.06);
+        g.quadraticCurveTo(s * 0.64, s * 0.08, s * 0.68, -s * 0.12);
+        g.stroke();
+      } else if (role === 3) {
+        // Sculpted Knight / Warhorse Profile
+        g.beginPath();
+        g.moveTo(-s * 0.42, s * 0.52);
+        g.lineTo(s * 0.44, s * 0.52);
+        g.quadraticCurveTo(s * 0.42, s * 0.08, s * 0.18, -s * 0.12);
+        g.lineTo(s * 0.48, -s * 0.18);
+        g.lineTo(s * 0.52, -s * 0.34);
+        g.lineTo(s * 0.14, -s * 0.48);
+        g.lineTo(-s * 0.02, -s * 0.64);
+        g.lineTo(-s * 0.12, -s * 0.44);
+        g.quadraticCurveTo(-s * 0.48, -s * 0.22, -s * 0.42, s * 0.52);
+        g.closePath();
+        g.fill();
+        g.fillStyle = accentColor;
+        g.beginPath();
+        g.arc(s * 0.14, -s * 0.32, s * 0.065, 0, Math.PI * 2);
+        g.fill();
+      } else if (role === 4) {
+        // Ancient War Chariot / Pagoda Tower Rook
+        g.beginPath();
+        g.rect(-s * 0.42, -s * 0.18, s * 0.84, s * 0.54);
+        g.fill();
+        // Battlement roof
+        g.beginPath();
+        g.moveTo(-s * 0.56, -s * 0.18);
+        g.lineTo(0, -s * 0.56);
+        g.lineTo(s * 0.56, -s * 0.18);
+        g.closePath();
+        g.fill();
+        // Chariot wheel
+        g.strokeStyle = accentColor;
+        g.lineWidth = Math.max(1.4, s * 0.08);
+        g.beginPath();
+        g.arc(0, s * 0.16, s * 0.24, 0, Math.PI * 2);
+        g.stroke();
+      } else if (role === 5) {
+        // Imperial Bronze Siege Cannon
+        g.save();
+        g.rotate(-0.38);
+        g.beginPath();
+        g.roundRect ? g.roundRect(-s * 0.58, -s * 0.22, s * 1.14, s * 0.34, s * 0.1) : g.rect(-s * 0.58, -s * 0.22, s * 1.14, s * 0.34);
+        g.fill();
+        g.restore();
+        // Carriage wheel
+        g.beginPath();
+        g.arc(-s * 0.06, s * 0.28, s * 0.28, 0, Math.PI * 2);
+        g.fillStyle = accentColor;
+        g.fill();
+        g.strokeStyle = mainColor;
+        g.lineWidth = Math.max(1.6, s * 0.09);
+        g.stroke();
+      } else {
+        // Spearhead & Infantry Buckler (Soldier)
+        g.beginPath();
+        g.moveTo(0, -s * 0.62);
+        g.lineTo(s * 0.26, -s * 0.12);
+        g.lineTo(0, s * 0.04);
+        g.lineTo(-s * 0.26, -s * 0.12);
+        g.closePath();
+        g.fill();
+        g.beginPath();
+        g.arc(0, s * 0.24, s * 0.32, 0, Math.PI * 2);
+        g.fill();
+        g.strokeStyle = accentColor;
+        g.lineWidth = Math.max(1.2, s * 0.07);
+        g.stroke();
+      }
+      g.restore();
+    }
+
+    const spriteCache = new Map();
+    let cachedSpriteRadius = 0;
+    let cachedSkinIdx = -1;
+
+    function buildSpriteForPiece(pc, radius, skinIdx) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      const pad = Math.ceil(radius * 0.38);
+      const sizeCss = Math.ceil((radius + pad) * 2);
+      const off = document.createElement('canvas');
+      off.width = Math.round(sizeCss * dpr);
+      off.height = Math.round(sizeCss * dpr);
+      const g = off.getContext('2d');
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const cx = sizeCss / 2;
+      const cy = sizeCss / 2 - radius * 0.05;
+      const r = radius;
+      const isRed = (pc & 8) !== 0;
+      const depth3D = Math.max(2.6, r * 0.13);
+      const skin = PIECE_SKINS[skinIdx].id;
+
+      // 1. Ambient Contact Shadow on Board
+      g.save();
+      g.beginPath();
+      g.arc(cx, cy + depth3D + r * 0.07, r * 1.02, 0, Math.PI * 2);
+      g.fillStyle = 'rgba(0, 0, 0, 0.44)';
+      g.shadowColor = 'rgba(0, 0, 0, 0.48)';
+      g.shadowBlur = r * 0.28;
+      g.fill();
+      g.restore();
+
+      // 2. 3D Cylinder Side Wall (Physical Thickness)
+      const sideGrad = g.createLinearGradient(cx - r, cy, cx + r, cy + depth3D);
+      if (skin === 'ebony_gold') {
+        if (isRed) {
+          sideGrad.addColorStop(0, '#4a080c'); sideGrad.addColorStop(0.5, '#7f141a'); sideGrad.addColorStop(1, '#2b0305');
+        } else {
+          sideGrad.addColorStop(0, '#12151b'); sideGrad.addColorStop(0.5, '#2d3340'); sideGrad.addColorStop(1, '#07090c');
+        }
+      } else if (skin === 'white_jade') {
+        sideGrad.addColorStop(0, '#8ba89b'); sideGrad.addColorStop(0.5, '#bfd6cb'); sideGrad.addColorStop(1, '#5e7d70');
+      } else {
+        sideGrad.addColorStop(0, '#6e3f14'); sideGrad.addColorStop(0.45, '#a56729'); sideGrad.addColorStop(1, '#432409');
+      }
+      g.beginPath();
+      g.arc(cx, cy + depth3D, r, 0, Math.PI * 2);
+      g.fillStyle = sideGrad;
+      g.fill();
+
+      // 3. Top Disc Surface
+      const faceGrad = g.createRadialGradient(cx - r * 0.32, cy - r * 0.34, r * 0.06, cx, cy, r);
+      let ringColor, inkTop, inkBot, bevelLight;
+
+      if (skin === 'ebony_gold') {
+        if (isRed) {
+          faceGrad.addColorStop(0, '#9e1c24');
+          faceGrad.addColorStop(0.65, '#680d13');
+          faceGrad.addColorStop(1, '#3b0508');
+          ringColor = '#facc15';
+          inkTop = '#fef08a';
+          inkBot = '#d97706';
+          bevelLight = 'rgba(255, 230, 150, 0.35)';
+        } else {
+          faceGrad.addColorStop(0, '#3a4150');
+          faceGrad.addColorStop(0.65, '#1d212a');
+          faceGrad.addColorStop(1, '#0d1015');
+          ringColor = '#cbd5e1';
+          inkTop = '#f8fafc';
+          inkBot = '#94a3b8';
+          bevelLight = 'rgba(226, 232, 240, 0.3)';
+        }
+      } else if (skin === 'white_jade') {
+        if (isRed) {
+          faceGrad.addColorStop(0, '#ffffff');
+          faceGrad.addColorStop(0.7, '#edf5f0');
+          faceGrad.addColorStop(1, '#bfd3c8');
+          ringColor = '#b91c1c';
+          inkTop = '#dc2626';
+          inkBot = '#881313';
+          bevelLight = 'rgba(255, 255, 255, 0.9)';
+        } else {
+          faceGrad.addColorStop(0, '#f3faf6');
+          faceGrad.addColorStop(0.7, '#d4e9de');
+          faceGrad.addColorStop(1, '#9bbfae');
+          ringColor = '#13382c';
+          inkTop = '#1e3a31';
+          inkBot = '#091914';
+          bevelLight = 'rgba(255, 255, 255, 0.85)';
+        }
+      } else {
+        // Classic Imperial Boxwood & Royal Crest
+        faceGrad.addColorStop(0, '#fffbf0');
+        faceGrad.addColorStop(0.64, '#f5d9a6');
+        faceGrad.addColorStop(0.9, '#ddb06b');
+        faceGrad.addColorStop(1, '#b67d39');
+        ringColor = isRed ? '#b41414' : '#1b2028';
+        inkTop = isRed ? '#d61919' : '#262c36';
+        inkBot = isRed ? '#880b0b' : '#090b0f';
+        bevelLight = 'rgba(255, 250, 238, 0.85)';
+      }
+
+      g.beginPath();
+      g.arc(cx, cy, r, 0, Math.PI * 2);
+      g.fillStyle = faceGrad;
+      g.fill();
+
+      // Subtle concentric wood-grain / jade rings
+      if (skin === 'boxwood' || skin === 'royal_crest') {
+        g.save();
+        g.strokeStyle = 'rgba(120, 68, 18, 0.065)';
+        g.lineWidth = 0.9;
+        for (let gr = r * 0.25; gr < r * 0.92; gr += r * 0.16) {
+          g.beginPath();
+          g.arc(cx + r * 0.05, cy - r * 0.03, gr, 0, Math.PI * 2);
+          g.stroke();
+        }
+        g.restore();
+      }
+
+      // Outer Chamfer Highlight Rim
+      g.beginPath();
+      g.arc(cx, cy, r - 0.8, 0, Math.PI * 2);
+      g.lineWidth = 1.4;
+      g.strokeStyle = skin === 'ebony_gold' ? 'rgba(250, 204, 21, 0.45)' : 'rgba(110, 64, 22, 0.55)';
+      g.stroke();
+
+      // 4. Traditional Double Engraved Filigree Ring + 4 Cardinal Studs
+      g.save();
+      g.strokeStyle = ringColor;
+      g.globalAlpha = 0.82;
+      g.lineWidth = Math.max(1.3, r * 0.052);
+      g.beginPath();
+      g.arc(cx, cy, r * 0.83, 0, Math.PI * 2);
+      g.stroke();
+
+      g.lineWidth = Math.max(0.8, r * 0.026);
+      g.globalAlpha = 0.55;
+      g.beginPath();
+      g.arc(cx, cy, r * 0.76, 0, Math.PI * 2);
+      g.stroke();
+
+      // 4 Cardinal Diamond Accents on Inner Ring
+      g.fillStyle = ringColor;
+      g.globalAlpha = 0.78;
+      for (let a = 0; a < 4; a++) {
+        const ang = (a * Math.PI) / 2;
+        const dx = cx + Math.cos(ang) * r * 0.795;
+        const dy = cy + Math.sin(ang) * r * 0.795;
+        g.beginPath();
+        g.arc(dx, dy, Math.max(1.3, r * 0.042), 0, Math.PI * 2);
+        g.fill();
+      }
+      g.restore();
+
+      // 5. Center Artwork: Pure Chiseled Calligraphy OR Pure Royal Pictogram (NO Vietnamese Text!)
+      const glyph = PIECE_GLYPHS[pc];
+      if (skin === 'royal_crest') {
+        g.save();
+        g.translate(cx, cy);
+        drawRoyalPictogram(g, glyph.role, r * 0.58, inkTop, '#fff8e7');
+        g.restore();
+      } else {
+        g.save();
+        const fontSize = Math.round(r * 1.06);
+        g.font = `900 ${fontSize}px "Kaiti SC", "STKaiti", "KaiTi", "SimKai", "Noto Serif CJK TC", "Noto Serif CJK SC", "Songti SC", serif`;
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        const ty = cy + r * 0.035;
+
+        // Sunlit bottom-right carved groove edge
+        g.fillStyle = bevelLight;
+        g.fillText(glyph.han, cx + 0.9, ty + 1.0);
+
+        // Chiseled upper-left recess shadow
+        g.fillStyle = 'rgba(0, 0, 0, 0.42)';
+        g.fillText(glyph.han, cx - 0.7, ty - 0.7);
+
+        // Main Rich Lacquer / Gold Inlay Gradient
+        const textGrad = g.createLinearGradient(cx, ty - r * 0.48, cx, ty + r * 0.48);
+        textGrad.addColorStop(0, inkTop);
+        textGrad.addColorStop(1, inkBot);
+        g.fillStyle = textGrad;
+        g.fillText(glyph.han, cx, ty);
+        g.restore();
+      }
+
+      // 6. Top Specular Lacquer Sheen Crescent
+      const sheen = g.createLinearGradient(cx, cy - r, cx, cy - r * 0.1);
+      sheen.addColorStop(0, 'rgba(255, 255, 255, 0.24)');
+      sheen.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      g.beginPath();
+      g.arc(cx, cy, r * 0.92, Math.PI * 1.08, Math.PI * 1.92);
+      g.fillStyle = sheen;
+      g.fill();
+
+      return { canvas: off, sizeCss, cyOffset: radius * 0.05 };
+    }
+
+    function ensureSprites(radius, skinIdx) {
+      if (Math.abs(cachedSpriteRadius - radius) < 0.25 && cachedSkinIdx === skinIdx && spriteCache.size > 0) {
+        return;
+      }
+      spriteCache.clear();
+      cachedSpriteRadius = radius;
+      cachedSkinIdx = skinIdx;
+      const codes = [8,9,10,11,12,13,14, 16,17,18,19,20,21,22];
+      for (let i = 0; i < codes.length; i++) {
+        spriteCache.set(codes[i], buildSpriteForPiece(codes[i], radius, skinIdx));
+      }
+    }
+
+    // =========================================================================
+    // 5. APP STATE, DRAG & DROP, CHESS CLOCKS & AUTO-COACH ORCHESTRATION
+    // =========================================================================
+    const gameEngine = createEngineCore();
+    const fallbackAiEngine = createEngineCore();
+
+    const SCENARIOS = {
+      standard: {
+        title: 'Đấu Ván Chuẩn (32 Quân)',
+        fen: gameEngine.START_FEN,
+        useBook: true,
+        desc: 'Đấu trực tiếp với AI Chiến Thần v2.0 hoặc chuyển sang chế độ 👥 2 Người để hai người tự chơi offline trên cùng thiết bị.'
+      },
+      ma_hau_phao: {
+        title: 'Cờ Thế: Mã Hậu Pháo Tuyệt Sát',
+        fen: 'r2akab2/9/9/5N3/9/4C4/9/9/2r1A4/1R1K5 w - - 0 1',
+        useBook: false,
+        desc: 'Đỏ đi tiên: Nhảy Mã khóa cửu cung, điều Xe kết hợp Pháo trung lộ chiếu bí không thể cản phá trong 3 nước!'
+      },
+      khong_minh: {
+        title: 'Cờ Thế: Khổng Minh Tá Tiễn',
+        fen: '3ak4/4a4/9/5N3/9/9/9/4R2C1/2r6/3AK4 w - - 0 1',
+        useBook: false,
+        desc: 'Đen đang có Xe áp sát cửu cung rình rập. Phối hợp Mã – Xe – Pháo buộc Tướng Đen quy hàng trong 3 nước!'
+      },
+      thiet_mon_thuyen: {
+        title: 'Cờ Thế: Thiết Môn Thuyên (Sát Cục 7 Nước)',
+        fen: '3ak1b2/4a4/4b4/3P5/9/9/9/3C5/1r1R3R1/4K4 w - - 0 1',
+        useBook: false,
+        desc: 'Thử thách tính sâu: Điều Song Xe và Pháo công phá cặp Sĩ Tượng bền của Đen trong chuỗi 7 nước liên hoàn!'
+      },
+      co_tan_xe_tot: {
+        title: 'Cờ Tàn Đỉnh Cao: Xe Mã Tốt Công Thành',
+        fen: '2bakab2/9/9/4P4/9/2N6/9/4B4/3rA4/2R1K1B2 w - - 0 1',
+        useBook: false,
+        desc: 'Tàn cuộc thực chiến: Cầm Đỏ (Xe Mã Tốt qua sông) công phá phòng tuyến Xe Sĩ Tượng Toàn của AI Chiến Thần!'
+      }
+    };
+
+    const AI_LEVELS = {
+      1: { name: 'Tập Sự', elo: '~1350 ELO • Tập Sự', maxDepth: 3, timeMs: 220, useBook: false, noiseCp: 140 },
+      2: { name: 'Kỳ Thủ CLB', elo: '~1780 ELO • Kỳ Thủ CLB', maxDepth: 5, timeMs: 450, useBook: false, noiseCp: 0 },
+      3: { name: 'Kiện Tướng', elo: '~2200 ELO • Kiện Tướng', maxDepth: 8, timeMs: 1200, useBook: true, noiseCp: 0 },
+      4: { name: 'Đại Kiện Tướng', elo: '~2520 ELO • Đại Kiện Tướng', maxDepth: 11, timeMs: 2200, useBook: true, noiseCp: 0 },
+      5: { name: 'Đặc Cấp ĐS', elo: '~2720 ELO • Đặc Cấp ĐS', maxDepth: 13, timeMs: 3000, useBook: true, noiseCp: 0 },
+      6: { name: 'Chiến Thần', elo: '~2860 ELO • Chiến Thần', maxDepth: 16, timeMs: 3500, useBook: true, noiseCp: 0 }
+    };
+
+    const state = {
+      mode: 'red',            // 'red' | 'black' | 'pvp' | 'aivsai'
+      aiLevel: 6,
+      customThinkSec: 3.5,
+      scenarioKey: 'standard',
+      baseFen: gameEngine.START_FEN,
+      flipped: false,
+      faceToFace: false,      // Rotates top player's pieces 180° for 2-player tabletop play
+      autoCoach: false,       // "Tự Chỉ Nước": Live Multi-PV arrows + Threat arrow every human turn
+      autoPlay: false,        // "Tự Đánh": AI automatically plays human's turns when enabled
+      pieceStyleIdx: 0,
+      themeIdx: 0,
+      clockInitialSec: 0,     // 0 = unlimited, 300 = 5m, 600 = 10m, 900 = 15m+5s
+      clockIncrementSec: 0,
+      timeRemMs: [0, 0],
+      lastClockTick: 0,
+      selectedSq: 0,
+      legalForSelected: [],
+      lastMove: 0,
+      hintMove: 0,
+      coachSecondMove: 0,
+      coachThreatMove: 0,
+      coachBadgeText: '',
+      moveRecords: [],
+      capturedByRed: [],
+      capturedByBlack: [],
+      gameOver: false,
+      aiThinking: false,
+      coachThinking: false,
+      currentJobId: 0,
+      evalRedCp: 12,
+      anim: null,
+      drag: null              // { sq, pc, x, y, moved }
+    };
+
+    let aiWorker = null;
+    let workerHealthy = false;
+    let pendingJobMode = 'play'; // 'play' | 'hint' | 'coach'
+    let clockTimerId = null;
+
+    function initWorker() {
+      if (aiWorker) {
+        try { aiWorker.terminate(); } catch (_) {}
+        aiWorker = null;
+      }
+      workerHealthy = false;
+      try {
+        const blobSrc = '(' + workerBootstrap.toString() + ')(' + createEngineCore.toString() + ');';
+        const blob = new Blob([blobSrc], { type: 'application/javascript' });
+        const url = URL.createObjectURL(blob);
+        aiWorker = new Worker(url);
+        aiWorker.onmessage = handleWorkerMessage;
+        aiWorker.onerror = function () {
+          workerHealthy = false;
+          updateWorkerBadge(false);
+        };
+        aiWorker.postMessage({ type: 'ping' });
+      } catch (_) {
+        workerHealthy = false;
+        updateWorkerBadge(false);
+      }
+    }
+
+    function updateWorkerBadge(isMultiThread) {
+      const badge = document.getElementById('workerBadge');
+      if (isMultiThread) {
+        badge.textContent = 'Offline 100% • Đa Luồng';
+        badge.className = 'badge-pill badge-emerald';
+      } else {
+        badge.textContent = 'Offline 100% • Sẵn Sàng';
+        badge.className = 'badge-pill badge-amber';
+      }
+    }
+
+    function handleWorkerMessage(ev) {
+      const msg = ev.data || {};
+      if (msg.type === 'ready') {
+        workerHealthy = true;
+        updateWorkerBadge(true);
+        return;
+      }
+      if (msg.jobId !== state.currentJobId) return;
+
+      if (msg.type === 'progress') {
+        renderEngineStats(msg.data, false);
+      } else if (msg.type === 'result') {
+        onEngineFinished(msg.data, pendingJobMode);
+      } else if (msg.type === 'coachResult') {
+        onCoachFinished(msg.data);
+      }
+    }
+
+    // =========================================================================
+    // 6. HIGH-DPI CANVAS BOARD, ARROWS, DRAG & 3D SPRITE RENDERER
+    // =========================================================================
+    const canvas = document.getElementById('xiangqiCanvas');
+    const ctx = canvas.getContext('2d');
+    let geom = { w: 460, h: 525, padX: 32, padY: 34, cell: 49, radius: 21.5 };
+
+    function resizeCanvas() {
+      const container = document.getElementById('boardContainer');
+      const rect = container.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      const cssW = Math.max(260, Math.floor(rect.width));
+      const cssH = Math.max(295, Math.floor(rect.height));
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const cell = Math.min(cssW / 9.35, cssH / 10.75);
+      const gridW = cell * 8;
+      const gridH = cell * 9;
+      geom = {
+        w: cssW,
+        h: cssH,
+        cell,
+        padX: (cssW - gridW) / 2,
+        padY: (cssH - gridH) / 2,
+        radius: cell * 0.435
+      };
+      ensureSprites(geom.radius, state.pieceStyleIdx);
+      drawBoard();
+    }
+
+    function sqToXY(sq) {
+      const r = (sq >> 4) - 3;
+      const c = (sq & 15) - 3;
+      const vr = state.flipped ? (9 - r) : r;
+      const vc = state.flipped ? (8 - c) : c;
+      return {
+        x: geom.padX + vc * geom.cell,
+        y: geom.padY + vr * geom.cell
+      };
+    }
+
+    function xyToSq(px, py) {
+      const vc = Math.round((px - geom.padX) / geom.cell);
+      const vr = Math.round((py - geom.padY) / geom.cell);
+      if (vc < 0 || vc > 8 || vr < 0 || vr > 9) return 0;
+      const gx = geom.padX + vc * geom.cell;
+      const gy = geom.padY + vr * geom.cell;
+      if (Math.hypot(px - gx, py - gy) > geom.cell * 0.58) return 0;
+      const r = state.flipped ? (9 - vr) : vr;
+      const c = state.flipped ? (8 - vc) : vc;
+      return ((r + 3) << 4) + (c + 3);
+    }
+
+    function drawCornerCross(cx, cy, colIdx) {
+      const gap = Math.max(3, geom.cell * 0.08);
+      const len = Math.max(6, geom.cell * 0.2);
+      const drawLeft = state.flipped ? (colIdx < 8) : (colIdx > 0);
+      const drawRight = state.flipped ? (colIdx > 0) : (colIdx < 8);
+      ctx.beginPath();
+      if (drawLeft) {
+        ctx.moveTo(cx - gap - len, cy - gap); ctx.lineTo(cx - gap, cy - gap); ctx.lineTo(cx - gap, cy - gap - len);
+        ctx.moveTo(cx - gap - len, cy + gap); ctx.lineTo(cx - gap, cy + gap); ctx.lineTo(cx - gap, cy + gap + len);
+      }
+      if (drawRight) {
+        ctx.moveTo(cx + gap + len, cy - gap); ctx.lineTo(cx + gap, cy - gap); ctx.lineTo(cx + gap, cy - gap - len);
+        ctx.moveTo(cx + gap + len, cy + gap); ctx.lineTo(cx + gap, cy + gap); ctx.lineTo(cx + gap, cy + gap + len);
+      }
+      ctx.stroke();
+    }
+
+    function shouldRotatePieceUpsideDown(pc) {
+      if (!state.faceToFace) return false;
+      const isRed = (pc & 8) !== 0;
+      // Rotate pieces belonging to whichever player sits at the top edge
+      const topSideIsRed = state.flipped;
+      return isRed === topSideIsRed;
+    }
+
+    function drawPieceSpriteAt(x, y, pc, isSelected, scaleBoost) {
+      ensureSprites(geom.radius, state.pieceStyleIdx);
+      const sp = spriteCache.get(pc);
+      if (!sp) return;
+
+      const scale = (isSelected ? 1.08 : 1.0) * (scaleBoost || 1.0);
+      const drawSize = sp.sizeCss * scale;
+      const upsideDown = shouldRotatePieceUpsideDown(pc);
+
+      ctx.save();
+      ctx.translate(x, y);
+      if (isSelected) {
+        ctx.beginPath();
+        ctx.arc(0, 0, geom.radius * 1.14, 0, Math.PI * 2);
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 2.6;
+        ctx.shadowColor = 'rgba(250, 204, 21, 0.85)';
+        ctx.shadowBlur = 14;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+      }
+      if (upsideDown) {
+        ctx.rotate(Math.PI);
+      }
+      ctx.drawImage(sp.canvas, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
+      ctx.restore();
+    }
+
+    function drawTacticalArrow(fromSq, toSq, color, isDashed, badgeLabel) {
+      const p1 = sqToXY(fromSq);
+      const p2 = sqToXY(toSq);
+      const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+      const headLen = geom.cell * 0.32;
+      const startX = p1.x + Math.cos(angle) * (geom.radius * 0.28);
+      const startY = p1.y + Math.sin(angle) * (geom.radius * 0.28);
+      const endX = p2.x - Math.cos(angle) * (geom.radius * 0.18);
+      const endY = p2.y - Math.sin(angle) * (geom.radius * 0.18);
+
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = Math.max(3.8, geom.cell * 0.105);
+      ctx.lineCap = 'round';
+      if (isDashed) ctx.setLineDash([7, 6]);
+      ctx.shadowColor = 'rgba(0,0,0,0.5)';
+      ctx.shadowBlur = 6;
+
+      ctx.beginPath();
+      ctx.moveTo(startX, startY);
+      ctx.lineTo(endX - Math.cos(angle) * headLen * 0.55, endY - Math.sin(angle) * headLen * 0.55);
+      ctx.stroke();
+
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.moveTo(endX, endY);
+      ctx.lineTo(endX - headLen * Math.cos(angle - Math.PI / 6), endY - headLen * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(endX - headLen * Math.cos(angle + Math.PI / 6), endY - headLen * Math.sin(angle + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+
+      if (badgeLabel) {
+        const mx = (startX + endX) / 2;
+        const my = (startY + endY) / 2;
+        ctx.font = `800 ${Math.max(10, Math.round(geom.cell * 0.21))}px system-ui, sans-serif`;
+        const tw = ctx.measureText(badgeLabel).width + 10;
+        const th = Math.max(16, Math.round(geom.cell * 0.32));
+        ctx.fillStyle = 'rgba(12, 18, 15, 0.9)';
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(mx - tw / 2, my - th / 2, tw, th, 6);
+        else ctx.rect(mx - tw / 2, my - th / 2, tw, th);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#ecfdf5';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(badgeLabel, mx, my + 0.5);
+      }
+      ctx.restore();
+    }
+
+    function drawBoard() {
+      const theme = BOARD_THEMES[state.themeIdx];
+      const { w, h, padX, padY, cell } = geom;
+
+      const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+      bgGrad.addColorStop(0, theme.boardBg1);
+      bgGrad.addColorStop(1, theme.boardBg2);
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Fine wood-grain texture lines
+      ctx.save();
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.035)';
+      ctx.lineWidth = 1;
+      for (let y = 4; y < h; y += 6) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      ctx.fillStyle = theme.innerBg;
+      ctx.fillRect(padX, padY, cell * 8, cell * 9);
+
+      ctx.fillStyle = theme.riverBg;
+      ctx.fillRect(padX, padY + cell * 4, cell * 8, cell);
+
+      // Outer Traditional Double Frame
+      ctx.strokeStyle = theme.gridLine;
+      ctx.lineWidth = 2.4;
+      ctx.strokeRect(padX - 4, padY - 4, cell * 8 + 8, cell * 9 + 8);
+
+      ctx.lineWidth = 1.3;
+      for (let r = 0; r <= 9; r++) {
+        const y = padY + r * cell;
+        ctx.beginPath();
+        ctx.moveTo(padX, y);
+        ctx.lineTo(padX + cell * 8, y);
+        ctx.stroke();
+      }
+
+      for (let c = 0; c <= 8; c++) {
+        const x = padX + c * cell;
+        ctx.beginPath();
+        if (c === 0 || c === 8) {
+          ctx.moveTo(x, padY);
+          ctx.lineTo(x, padY + cell * 9);
+        } else {
+          ctx.moveTo(x, padY);
+          ctx.lineTo(x, padY + cell * 4);
+          ctx.moveTo(x, padY + cell * 5);
+          ctx.lineTo(x, padY + cell * 9);
+        }
+        ctx.stroke();
+      }
+
+      // Palace X-Diagonals
+      ctx.beginPath();
+      ctx.moveTo(padX + cell * 3, padY); ctx.lineTo(padX + cell * 5, padY + cell * 2);
+      ctx.moveTo(padX + cell * 5, padY); ctx.lineTo(padX + cell * 3, padY + cell * 2);
+      ctx.moveTo(padX + cell * 3, padY + cell * 7); ctx.lineTo(padX + cell * 5, padY + cell * 9);
+      ctx.moveTo(padX + cell * 5, padY + cell * 7); ctx.lineTo(padX + cell * 3, padY + cell * 9);
+      ctx.stroke();
+
+      // Star Markers
+      const starCoords = [
+        [2, 1], [2, 7], [7, 1], [7, 7],
+        [3, 0], [3, 2], [3, 4], [3, 6], [3, 8],
+        [6, 0], [6, 2], [6, 4], [6, 6], [6, 8]
+      ];
+      ctx.lineWidth = 1.2;
+      for (let i = 0; i < starCoords.length; i++) {
+        const sr = starCoords[i][0], sc = starCoords[i][1];
+        const pt = sqToXY(((sr + 3) << 4) + (sc + 3));
+        drawCornerCross(pt.x, pt.y, sc);
+      }
+
+      // Outer File Numbers 1..9
+      const topNumY = Math.max(9, (padY - geom.radius) * 0.52);
+      const botNumY = Math.min(h - 9, h - (padY - geom.radius) * 0.52);
+      ctx.fillStyle = theme.riverText;
+      ctx.font = `700 ${Math.max(10, Math.round(cell * 0.22))}px system-ui, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (let vc = 0; vc <= 8; vc++) {
+        const x = padX + vc * cell;
+        const topLabel = state.flipped ? (9 - vc) : (vc + 1);
+        const botLabel = state.flipped ? (vc + 1) : (9 - vc);
+        ctx.fillText(String(topLabel), x, topNumY);
+        ctx.fillText(String(botLabel), x, botNumY);
+      }
+
+      // Traditional River Calligraphy (楚河 • 漢界)
+      ctx.save();
+      ctx.fillStyle = theme.riverText;
+      ctx.font = `800 ${Math.max(14, Math.round(cell * 0.42))}px "Kaiti SC", "STKaiti", "KaiTi", "Noto Serif CJK TC", "Noto Serif CJK SC", serif`;
+      ctx.fillText('楚  河', padX + cell * 2, padY + cell * 4.52);
+      ctx.fillText('漢  界', padX + cell * 6, padY + cell * 4.52);
+      ctx.restore();
+
+      // Last Move Highlight
+      if (state.lastMove) {
+        const lSrc = state.lastMove & 0xFF;
+        const lDst = (state.lastMove >> 8) & 0xFF;
+        const pSrc = sqToXY(lSrc);
+        const pDst = sqToXY(lDst);
+        ctx.save();
+        ctx.strokeStyle = 'rgba(234, 179, 8, 0.92)';
+        ctx.fillStyle = 'rgba(234, 179, 8, 0.24)';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.arc(pSrc.x, pSrc.y, geom.radius * 0.34, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(pDst.x, pDst.y, geom.radius * 1.13, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // King Check Crimson Halo
+      for (let s = 0; s <= 1; s++) {
+        if (gameEngine.inCheck(s)) {
+          const ksq = gameEngine.getKingSq(s);
+          if (ksq) {
+            const kp = sqToXY(ksq);
+            const chkGrad = ctx.createRadialGradient(kp.x, kp.y, geom.radius * 0.35, kp.x, kp.y, geom.radius * 1.5);
+            chkGrad.addColorStop(0, 'rgba(239, 68, 68, 0.82)');
+            chkGrad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+            ctx.fillStyle = chkGrad;
+            ctx.beginPath();
+            ctx.arc(kp.x, kp.y, geom.radius * 1.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      // Static Pieces (skip animated or dragged source piece)
+      const boardArr = gameEngine.getBoard();
+      const animSkipSq = state.anim ? state.anim.toSq : 0;
+      const dragSkipSq = (state.drag && state.drag.moved) ? state.drag.sq : 0;
+
+      for (let r = 3; r <= 12; r++) {
+        for (let c = 3; c <= 11; c++) {
+          const sq = (r << 4) + c;
+          if (sq === animSkipSq || sq === dragSkipSq) continue;
+          const pc = boardArr[sq];
+          if (pc) {
+            const pt = sqToXY(sq);
+            drawPieceSpriteAt(pt.x, pt.y, pc, sq === state.selectedSq, 1.0);
+          }
+        }
+      }
+
+      // Slide Animation
+      if (state.anim) {
+        const now = performance.now();
+        const t = Math.min(1, (now - state.anim.startTime) / state.anim.duration);
+        const ease = 1 - Math.pow(1 - t, 3);
+        const pFrom = sqToXY(state.anim.fromSq);
+        const pTo = sqToXY(state.anim.toSq);
+        const curX = pFrom.x + (pTo.x - pFrom.x) * ease;
+        const curY = pFrom.y + (pTo.y - pFrom.y) * ease;
+        drawPieceSpriteAt(curX, curY, state.anim.pc, false, 1.04);
+        if (t < 1) {
+          requestAnimationFrame(drawBoard);
+        } else {
+          state.anim = null;
+          drawBoard();
+        }
+      }
+
+      // Auto-Coach & Hint Tactical Arrows (drawn OVER pieces so clearly readable!)
+      if (state.coachThreatMove) {
+        drawTacticalArrow(state.coachThreatMove & 0xFF, (state.coachThreatMove >> 8) & 0xFF, 'rgba(239, 68, 68, 0.86)', true, '⚠️ Đe dọa');
+      }
+      if (state.coachSecondMove) {
+        drawTacticalArrow(state.coachSecondMove & 0xFF, (state.coachSecondMove >> 8) & 0xFF, 'rgba(56, 189, 248, 0.82)', false, '#2');
+      }
+      if (state.hintMove) {
+        drawTacticalArrow(state.hintMove & 0xFF, (state.hintMove >> 8) & 0xFF, 'rgba(16, 185, 129, 0.92)', false, state.coachBadgeText || '#1');
+      }
+
+      // Legal Destination Dots & Capture Rings
+      if (state.selectedSq && state.legalForSelected.length > 0) {
+        ctx.save();
+        for (let i = 0; i < state.legalForSelected.length; i++) {
+          const mv = state.legalForSelected[i];
+          const dst = (mv >> 8) & 0xFF;
+          const cap = (mv >> 16) & 0xFF;
+          const pt = sqToXY(dst);
+          if (cap) {
+            ctx.strokeStyle = 'rgba(239, 68, 68, 0.95)';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, geom.radius * 1.1, 0, Math.PI * 2);
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.9)';
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, geom.radius * 0.27, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+
+      // Dragged Piece Floating Under Finger / Cursor
+      if (state.drag && state.drag.moved) {
+        drawPieceSpriteAt(state.drag.x, state.drag.y, state.drag.pc, true, 1.12);
+      }
+    }
+
+    // =========================================================================
+    // 7. GAME MODES, CLOCKS, AUTO-COACH ("TỰ CHỈ") & AUTO-PLAY ("TỰ ĐÁNH")
+    // =========================================================================
+    function isHumanControlledSide(s) {
+      if (state.gameOver) return false;
+      if (state.mode === 'aivsai') return false;
+      if (state.mode === 'pvp') return !state.autoPlay;
+      const playerSide = state.mode === 'red' ? 0 : 1;
+      if (s !== playerSide) return false;
+      return !state.autoPlay;
+    }
+
+    function isHumanTurn() {
+      return isHumanControlledSide(gameEngine.getSide());
+    }
+
+    function showToast(text) {
+      const box = document.getElementById('toastBox');
+      box.textContent = text;
+      box.style.opacity = '1';
+      clearTimeout(box._timer);
+      box._timer = setTimeout(() => { box.style.opacity = '0'; }, 2200);
+    }
+
+    function showBoardBanner(text, autoHideMs) {
+      const banner = document.getElementById('boardAlertBanner');
+      if (!text) {
+        banner.classList.add('hidden');
+        return;
+      }
+      banner.textContent = text;
+      banner.classList.remove('hidden');
+      clearTimeout(banner._timer);
+      if (autoHideMs) {
+        banner._timer = setTimeout(() => banner.classList.add('hidden'), autoHideMs);
+      }
+    }
+
+    function formatClockMs(ms) {
+      if (state.clockInitialSec <= 0) return '∞';
+      const clamped = Math.max(0, Math.ceil(ms / 1000));
+      const m = Math.floor(clamped / 60);
+      const s = clamped % 60;
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function startClockTicker() {
+      clearInterval(clockTimerId);
+      if (state.clockInitialSec <= 0) {
+        renderClockBadges();
+        return;
+      }
+      state.lastClockTick = performance.now();
+      clockTimerId = setInterval(() => {
+        if (state.gameOver) return;
+        const now = performance.now();
+        const dt = now - state.lastClockTick;
+        state.lastClockTick = now;
+        const curSide = gameEngine.getSide();
+        state.timeRemMs[curSide] -= dt;
+        if (state.timeRemMs[curSide] <= 0) {
+          state.timeRemMs[curSide] = 0;
+          renderClockBadges();
+          triggerTimeoutLoss(curSide);
+          return;
+        }
+        renderClockBadges();
+      }, 200);
+    }
+
+    function renderClockBadges() {
+      const topSide = state.flipped ? 0 : 1;
+      const botSide = 1 - topSide;
+      const topEl = document.getElementById('topClockBadge');
+      const botEl = document.getElementById('bottomClockBadge');
+
+      topEl.textContent = formatClockMs(state.timeRemMs[topSide]);
+      botEl.textContent = formatClockMs(state.timeRemMs[botSide]);
+
+      const topLow = state.clockInitialSec > 0 && state.timeRemMs[topSide] <= 30000;
+      const botLow = state.clockInitialSec > 0 && state.timeRemMs[botSide] <= 30000;
+      topEl.className = 'clock-pill mono-font' + (topLow ? ' clock-low' : '');
+      botEl.className = 'clock-pill mono-font' + (botLow ? ' clock-low' : '');
+    }
+
+    function triggerTimeoutLoss(loserSide) {
+      state.gameOver = true;
+      state.aiThinking = false;
+      clearInterval(clockTimerId);
+      const winnerSide = 1 - loserSide;
+      document.getElementById('gameOverIcon').textContent = winnerSide === 0 ? '帥' : '將';
+      document.getElementById('gameOverTitle').textContent = (winnerSide === 0 ? 'Đỏ Thắng' : 'Đen Thắng') + ' (Hết Giờ)!';
+      document.getElementById('gameOverReason').textContent = `Bên ${loserSide === 0 ? 'Đỏ' : 'Đen'} đã sử dụng hết thời gian thi đấu.`;
+      document.getElementById('gameOverOverlay').classList.remove('hidden');
+      SoundFX.gameOver(true);
+      renderPlayerBars();
+    }
+
+    function formatCpScore(redCp) {
+      if (Math.abs(redCp) >= gameEngine.MATE_SCORE - 200) {
+        const plies = gameEngine.MATE_SCORE - Math.abs(redCp);
+        const moves = Math.max(1, Math.ceil(plies / 2));
+        return (redCp > 0 ? 'Đỏ Sát #' : 'Đen Sát #') + moves;
+      }
+      const pawns = (redCp / 100).toFixed(2);
+      return (redCp > 0 ? '+' : '') + pawns;
+    }
+
+    function updateEvaluationBar(redCp) {
+      state.evalRedCp = redCp;
+      let redPct = 50;
+      if (Math.abs(redCp) >= gameEngine.MATE_SCORE - 200) {
+        redPct = redCp > 0 ? 96 : 4;
+      } else {
+        redPct = Math.round(100 / (1 + Math.exp(-redCp / 260)));
+        redPct = Math.max(5, Math.min(95, redPct));
+      }
+      document.getElementById('evalRedFill').style.height = redPct + '%';
+      document.getElementById('evalBlackFill').style.height = (100 - redPct) + '%';
+
+      const formatted = formatCpScore(redCp);
+      const badge = document.getElementById('evalNumericBadge');
+      const statSc = document.getElementById('statScore');
+      badge.textContent = formatted;
+      statSc.textContent = formatted;
+      badge.style.color = redCp > 35 ? '#f87171' : (redCp < -35 ? '#d4d4d8' : '#fcd34d');
+    }
+
+    function renderCapturedChips(containerId, list) {
+      const el = document.getElementById(containerId);
+      if (list.length === 0) {
+        el.innerHTML = '<span style="font-size:11px;color:var(--text-dim)">Chưa bắt quân</span>';
+        return;
+      }
+      el.innerHTML = list.map(pc => {
+        const isRed = (pc & 8) !== 0;
+        const g = PIECE_GLYPHS[pc];
+        return `<span class="cap-chip hanzi-font ${isRed ? 'cap-red' : 'cap-black'}">${g.han}</span>`;
+      }).join('');
+    }
+
+    function renderPlayerBars() {
+      const topSide = state.flipped ? 0 : 1;
+      const botSide = 1 - topSide;
+
+      function labelForSide(s) {
+        const colorName = s === 0 ? 'Quân Đỏ' : 'Quân Đen';
+        if (state.mode === 'pvp') {
+          return s === 0 ? 'Người Chơi 1 (Đỏ — Tiên)' : 'Người Chơi 2 (Đen — Hậu)';
+        }
+        if (state.mode === 'aivsai') return `AI ${AI_LEVELS[state.aiLevel].name} (${colorName})`;
+        const humanSide = state.mode === 'red' ? 0 : 1;
+        if (s === humanSide) {
+          return state.autoPlay ? `AI Đánh Hộ Bạn (${colorName})` : `Bạn (${colorName})`;
+        }
+        return `AI ${AI_LEVELS[state.aiLevel].name} (${colorName})`;
+      }
+
+      document.getElementById('topPlayerName').textContent = labelForSide(topSide);
+      document.getElementById('bottomPlayerName').textContent = labelForSide(botSide);
+
+      const topAv = document.getElementById('topSideAvatar');
+      const botAv = document.getElementById('bottomSideAvatar');
+      topAv.textContent = topSide === 0 ? '帥' : '將';
+      topAv.className = 'side-avatar hanzi-font ' + (topSide === 0 ? 'avatar-red' : 'avatar-black');
+      botAv.textContent = botSide === 0 ? '帥' : '將';
+      botAv.className = 'side-avatar hanzi-font ' + (botSide === 0 ? 'avatar-red' : 'avatar-black');
+
+      renderCapturedChips('topCapturedRow', topSide === 0 ? state.capturedByRed : state.capturedByBlack);
+      renderCapturedChips('bottomCapturedRow', botSide === 0 ? state.capturedByRed : state.capturedByBlack);
+
+      const curTurn = gameEngine.getSide();
+      const topBadge = document.getElementById('topTurnBadge');
+      const botBadge = document.getElementById('bottomTurnBadge');
+
+      if (state.gameOver) {
+        topBadge.classList.add('hidden');
+        botBadge.classList.add('hidden');
+      } else if (curTurn === topSide) {
+        topBadge.textContent = state.aiThinking ? 'AI đang tính...' : (curTurn === 0 ? 'Lượt Đỏ' : 'Lượt Đen');
+        topBadge.classList.remove('hidden');
+        botBadge.classList.add('hidden');
+      } else {
+        botBadge.textContent = state.aiThinking ? 'AI đang tính...' : (curTurn === 0 ? 'Lượt Đỏ' : 'Lượt Đen');
+        botBadge.classList.remove('hidden');
+        topBadge.classList.add('hidden');
+      }
+
+      document.getElementById('moveCounterLabel').textContent = 'Hiệp ' + (Math.floor(state.moveRecords.length / 2) + 1);
+      document.getElementById('undoBtn').disabled = state.moveRecords.length === 0 || state.mode === 'aivsai';
+      document.getElementById('hintBtn').disabled = !isHumanTurn() || state.aiThinking;
+      document.getElementById('forceMoveBtn').disabled = !state.aiThinking;
+      renderClockBadges();
+    }
+
+    function renderMoveHistory() {
+      const box = document.getElementById('moveHistoryBox');
+      if (state.moveRecords.length === 0) {
+        box.innerHTML = '<div style="color:var(--text-dim);text-align:center;padding:24px 0;font-family:sans-serif">Chưa có nước đi nào được thực hiện.</div>';
+        return;
+      }
+
+      let html = '<div class="history-grid">';
+      let rowNum = 1;
+      let i = 0;
+      if (state.moveRecords[0].side === 1) {
+        html += `<div style="color:var(--text-dim)">${rowNum}.</div>`;
+        html += `<div style="color:var(--text-dim)">...</div>`;
+        html += `<div style="color:#e4e4e7;font-weight:700">${state.moveRecords[0].vn}</div>`;
+        rowNum++;
+        i = 1;
+      }
+      for (; i < state.moveRecords.length; i += 2) {
+        const redRec = state.moveRecords[i];
+        const blkRec = state.moveRecords[i + 1];
+        const rActive = i === state.moveRecords.length - 1;
+        const bActive = (i + 1) === state.moveRecords.length - 1;
+        html += `<div style="color:var(--text-dim)">${rowNum}.</div>`;
+        html += `<div style="font-weight:700;color:${rActive ? '#fde047' : '#fca5a5'}">${redRec ? redRec.vn : ''}</div>`;
+        html += `<div style="font-weight:700;color:${bActive ? '#fde047' : '#e4e4e7'}">${blkRec ? blkRec.vn : ''}</div>`;
+        rowNum++;
+      }
+      html += '</div>';
+      box.innerHTML = html;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderEngineStats(data, isFinal) {
+      const moverSide = gameEngine.getSide();
+      const redPerspectiveScore = moverSide === 0 ? data.score : -data.score;
+      updateEvaluationBar(redPerspectiveScore);
+
+      document.getElementById('statDepth').textContent = data.depth === 0 ? 'Sách' : ('D' + data.depth);
+      document.getElementById('statNodes').textContent = (data.nodes || 0).toLocaleString('vi-VN');
+      document.getElementById('statNps').textContent = data.nps ? Math.round(data.nps / 1000) + 'k/s' : 'Sách';
+      document.getElementById('statTimeSpent').textContent = (data.elapsedMs || 0) + ' ms';
+
+      if (data.pvVN && data.pvVN.length > 0) {
+        document.getElementById('statPvLine').textContent = data.pvVN.join(' → ');
+      }
+      if (data.bookName) {
+        document.getElementById('openingBanner').textContent = 'Khai cuộc: ' + data.bookName;
+      }
+      if (isFinal) {
+        document.getElementById('engineStatusText').textContent = data.bookName
+          ? 'Đi theo Sách Khai Cuộc ĐKT'
+          : `Hoàn tất (Độ sâu ${data.depth})`;
+      }
+    }
+
+    function checkEndgameStatus() {
+      const legal = gameEngine.getLegalMoves();
+      const curSide = gameEngine.getSide();
+      const inChk = gameEngine.inCheck(curSide);
+
+      if (legal.length === 0) {
+        state.gameOver = true;
+        state.aiThinking = false;
+        state.coachThinking = false;
+        NativeAdMobBridge.notifyMatchCompleted();
+        clearInterval(clockTimerId);
+        const winnerSide = 1 - curSide;
+        const winnerLabel = winnerSide === 0 ? 'Đỏ Thắng Tuyệt Đối!' : 'Đen Giành Chiến Thắng!';
+        const reason = inChk
+          ? `Chiếu Bí (Tuyệt Sát)! Quân ${curSide === 0 ? 'Đỏ' : 'Đen'} không còn nước hóa giải.`
+          : `Khốn Tử (Hết Nước Đi)! Bên ${curSide === 0 ? 'Đỏ' : 'Đen'} hết nước hợp lệ bị xử thua.`;
+
+        document.getElementById('gameOverIcon').textContent = winnerSide === 0 ? '帥' : '將';
+        document.getElementById('gameOverTitle').textContent = winnerLabel;
+        document.getElementById('gameOverReason').textContent = reason;
+        document.getElementById('gameOverOverlay').classList.remove('hidden');
+        showBoardBanner(inChk ? 'CHIẾU BÍ — KẾT THÚC!' : 'KHỐN TỬ — HẾT NƯỚC ĐI!', 0);
+
+        const positive = state.mode === 'pvp' || winnerSide === (state.mode === 'black' ? 1 : 0);
+        SoundFX.gameOver(positive);
+        renderPlayerBars();
+        return true;
+      }
+
+      if (gameEngine.countRepetition() >= 2 && !inChk) {
+        state.gameOver = true;
+        state.aiThinking = false;
+        clearInterval(clockTimerId);
+        document.getElementById('gameOverIcon').textContent = '和';
+        document.getElementById('gameOverTitle').textContent = 'Hòa Cờ (Bất Biến 3 Lần)';
+        document.getElementById('gameOverReason').textContent = 'Hai bên lặp lại thế cờ 3 lần liên tiếp không phạm luật Trường Chiếu.';
+        document.getElementById('gameOverOverlay').classList.remove('hidden');
+        renderPlayerBars();
+        return true;
+      }
+
+      if (inChk) {
+        showBoardBanner('🔥 CHIẾU TƯỚNG!', 1800);
+        SoundFX.check();
+      } else {
+        showBoardBanner('', 0);
+      }
+      return false;
+    }
+
+    function clearCoachOverlays() {
+      state.hintMove = 0;
+      state.coachSecondMove = 0;
+      state.coachThreatMove = 0;
+      state.coachBadgeText = '';
+    }
+
+    function scheduleNextTurnActivity() {
+      if (state.gameOver) return;
+      if (!isHumanTurn()) {
+        const delay = (state.mode === 'aivsai' || state.autoPlay) ? 260 : 110;
+        setTimeout(() => requestAiTurn('play'), delay);
+      } else if (state.autoCoach) {
+        setTimeout(() => requestAutoCoach(), 90);
+      }
+    }
+
+    function applyMoveOnBoard(mv) {
+      const src = mv & 0xFF;
+      const dst = (mv >> 8) & 0xFF;
+      const cap = (mv >> 16) & 0xFF;
+      const movingPc = gameEngine.getBoard()[src];
+      const moverSide = gameEngine.getSide();
+      const vnNotation = gameEngine.moveToVN(mv);
+      const ucci = gameEngine.moveToUCCI(mv);
+
+      if (!gameEngine.makeMove(mv)) return false;
+
+      // Apply Fischer increment if configured (15m+5s mode)
+      if (state.clockInitialSec > 0 && state.clockIncrementSec > 0) {
+        state.timeRemMs[moverSide] += state.clockIncrementSec * 1000;
+      }
+      state.lastClockTick = performance.now();
+
+      if (cap) {
+        if (moverSide === 0) state.capturedByRed.push(cap);
+        else state.capturedByBlack.push(cap);
+        SoundFX.capture();
+      } else {
+        SoundFX.move();
+      }
+
+      state.moveRecords.push({ mv, ucci, vn: vnNotation, side: moverSide, captured: cap });
+
+      const detectedBook = gameEngine.detectOpeningName();
+      if (detectedBook) {
+        document.getElementById('openingBanner').textContent = 'Khai cuộc: ' + detectedBook;
+      }
+
+      state.selectedSq = 0;
+      state.legalForSelected = [];
+      state.lastMove = mv;
+      clearCoachOverlays();
+      state.anim = {
+        pc: movingPc,
+        fromSq: src,
+        toSq: dst,
+        startTime: performance.now(),
+        duration: 165
+      };
+
+      const curEval = gameEngine.evaluate();
+      updateEvaluationBar(gameEngine.getSide() === 0 ? curEval : -curEval);
+
+      renderMoveHistory();
+      const ended = checkEndgameStatus();
+      renderPlayerBars();
+      drawBoard();
+
+      if (!ended) scheduleNextTurnActivity();
+      return true;
+    }
+
+    function getSearchOptionsForLevel() {
+      const cfg = AI_LEVELS[state.aiLevel];
+      const scenBook = SCENARIOS[state.scenarioKey] ? SCENARIOS[state.scenarioKey].useBook : false;
+      const useBook = scenBook && cfg.useBook && pendingJobMode === 'play';
+      const timeMs = state.aiLevel === 6 ? Math.round(state.customThinkSec * 1000) : cfg.timeMs;
+      return {
+        maxTimeMs: timeMs,
+        maxDepth: cfg.maxDepth,
+        useBook,
+        noiseCp: pendingJobMode === 'hint' ? 0 : cfg.noiseCp
+      };
+    }
+
+    function requestAiTurn(jobMode) {
+      if (state.gameOver) return;
+      pendingJobMode = jobMode || 'play';
+      state.aiThinking = (pendingJobMode === 'play');
+      state.coachThinking = (pendingJobMode === 'hint');
+      state.currentJobId++;
+      const jobId = state.currentJobId;
+
+      document.getElementById('engineStatusText').textContent = pendingJobMode === 'hint'
+        ? 'AI đang chỉ nước tối ưu...'
+        : 'AI Chiến Thần đang tính sâu...';
+      renderPlayerBars();
+
+      const ucciMoves = state.moveRecords.map(r => r.ucci);
+      const options = getSearchOptionsForLevel();
+
+      if (workerHealthy && aiWorker) {
+        aiWorker.postMessage({ type: 'search', jobId, baseFen: state.baseFen, ucciMoves, options });
+      } else {
+        setTimeout(() => {
+          if (jobId !== state.currentJobId) return;
+          fallbackAiEngine.syncPosition(state.baseFen, ucciMoves);
+          const res = fallbackAiEngine.searchBestMove(
+            { ...options, maxTimeMs: Math.min(options.maxTimeMs, 1800) },
+            (p) => renderEngineStats(p, false)
+          );
+          onEngineFinished(res, pendingJobMode);
+        }, 25);
+      }
+    }
+
+    // Request Live Multi-PV Auto-Coach ("Tự Động Tự Chỉ")
+    function requestAutoCoach() {
+      if (state.gameOver || !isHumanTurn() || state.aiThinking) return;
+      pendingJobMode = 'coach';
+      state.coachThinking = true;
+      state.currentJobId++;
+      const jobId = state.currentJobId;
+
+      document.getElementById('engineStatusText').textContent = '🎯 Tự Chỉ: Đang phân tích #1, #2 & Đe dọa...';
+      const ucciMoves = state.moveRecords.map(r => r.ucci);
+
+      if (workerHealthy && aiWorker) {
+        aiWorker.postMessage({
+          type: 'coach',
+          jobId,
+          baseFen: state.baseFen,
+          ucciMoves,
+          maxTimeMs: 1100,
+          maxDepth: 11
+        });
+      } else {
+        setTimeout(() => {
+          if (jobId !== state.currentJobId) return;
+          fallbackAiEngine.syncPosition(state.baseFen, ucciMoves);
+          const data = fallbackAiEngine.analyzeCoach(850, 9, null);
+          onCoachFinished(data);
+        }, 25);
+      }
+    }
+
+    function onCoachFinished(coachData) {
+      state.coachThinking = false;
+      if (!coachData || !coachData.primary || !isHumanTurn()) return;
+
+      renderEngineStats(coachData.primary, true);
+      const bestMv = gameEngine.findMoveByUCCI(coachData.primary.bestUCCI);
+      const secMv = coachData.secondUCCI !== 'none' ? gameEngine.findMoveByUCCI(coachData.secondUCCI) : 0;
+
+      // Threat arrow shows opponent's move coordinates directly
+      let thrMv = 0;
+      if (coachData.threatUCCI && coachData.threatUCCI !== 'none' && coachData.threatUCCI.length === 4) {
+        const sc = coachData.threatUCCI.charCodeAt(0) - 97 + 3;
+        const sr = 9 - parseInt(coachData.threatUCCI[1], 10) + 3;
+        const dc = coachData.threatUCCI.charCodeAt(2) - 97 + 3;
+        const dr = 9 - parseInt(coachData.threatUCCI[3], 10) + 3;
+        thrMv = ((sr << 4) + sc) | (((dr << 4) + dc) << 8);
+      }
+
+      state.hintMove = bestMv;
+      state.coachSecondMove = secMv;
+      state.coachThreatMove = thrMv;
+
+      const bestVN = bestMv ? gameEngine.moveToVN(bestMv) : '';
+      state.coachBadgeText = bestVN;
+
+      const summaryParts = [];
+      if (bestVN) summaryParts.push(`#1 Tối ưu: ${bestVN}`);
+      if (coachData.secondVN) summaryParts.push(`#2 Phụ: ${coachData.secondVN}`);
+      if (coachData.threatVN) summaryParts.push(`⚠️ Địch dọa: ${coachData.threatVN}`);
+      document.getElementById('statPvLine').textContent = summaryParts.join('  |  ') +
+        (coachData.primary.pvVN && coachData.primary.pvVN.length ? ('  →  ' + coachData.primary.pvVN.slice(0, 5).join(' ')) : '');
+      document.getElementById('engineStatusText').textContent = '🎯 Đã chỉ nước tối ưu trên bàn cờ';
+      drawBoard();
+    }
+
+    function onEngineFinished(result, jobMode) {
+      state.aiThinking = false;
+      state.coachThinking = false;
+      renderEngineStats(result, true);
+      renderPlayerBars();
+
+      if (!result || !result.bestUCCI || result.bestUCCI === 'none') return;
+      const mv = gameEngine.findMoveByUCCI(result.bestUCCI);
+      if (!mv) return;
+
+      if (jobMode === 'hint') {
+        state.hintMove = mv;
+        const vn = gameEngine.moveToVN(mv);
+        state.coachBadgeText = vn;
+        showBoardBanner(`💡 Nước mạnh nhất: ${vn}`, 3400);
+        drawBoard();
+      } else {
+        applyMoveOnBoard(mv);
+      }
+    }
+
+    function forceAiMoveNow() {
+      if (!state.aiThinking) return;
+      state.currentJobId++;
+      initWorker();
+      state.aiThinking = false;
+      const ucciMoves = state.moveRecords.map(r => r.ucci);
+      fallbackAiEngine.syncPosition(state.baseFen, ucciMoves);
+      const quickRes = fallbackAiEngine.searchBestMove({ maxTimeMs: 260, maxDepth: 8, useBook: true }, null);
+      onEngineFinished(quickRes, 'play');
+    }
+
+    function startNewGame(customFen) {
+      if (state.aiThinking || state.coachThinking) {
+        state.currentJobId++;
+        initWorker();
+        state.aiThinking = false;
+        state.coachThinking = false;
+      }
+
+      const scen = SCENARIOS[state.scenarioKey] || SCENARIOS.standard;
+      const fenToLoad = customFen || scen.fen;
+      if (!gameEngine.loadFEN(fenToLoad)) {
+        gameEngine.loadFEN(gameEngine.START_FEN);
+        state.baseFen = gameEngine.START_FEN;
+      } else {
+        state.baseFen = fenToLoad;
+      }
+      gameEngine.clearTT();
+      if (workerHealthy && aiWorker) aiWorker.postMessage({ type: 'clear' });
+
+      state.selectedSq = 0;
+      state.legalForSelected = [];
+      state.lastMove = 0;
+      clearCoachOverlays();
+      state.moveRecords = [];
+      state.capturedByRed = [];
+      state.capturedByBlack = [];
+      state.gameOver = false;
+      state.anim = null;
+      state.drag = null;
+
+      state.flipped = (state.mode === 'black');
+
+      // Reset Chess Clocks
+      const initMs = state.clockInitialSec * 1000;
+      state.timeRemMs = [initMs, initMs];
+      startClockTicker();
+
+      document.getElementById('gameOverOverlay').classList.add('hidden');
+      document.getElementById('openingBanner').textContent = customFen
+        ? 'Thế cờ tùy chỉnh (FEN) — Sẵn sàng đối chiến'
+        : ('Chế độ: ' + scen.title);
+      document.getElementById('scenarioDesc').textContent = customFen
+        ? 'Đang thi đấu từ thế cờ FEN tùy chỉnh.'
+        : scen.desc;
+      document.getElementById('statDepth').textContent = '—';
+      document.getElementById('statNodes').textContent = '0';
+      document.getElementById('statNps').textContent = '—';
+      document.getElementById('statTimeSpent').textContent = '0 ms';
+      document.getElementById('engineStatusText').textContent = 'Sẵn sàng chiến đấu';
+
+      const initEval = gameEngine.evaluate();
+      updateEvaluationBar(gameEngine.getSide() === 0 ? initEval : -initEval);
+      showBoardBanner('', 0);
+      renderMoveHistory();
+      renderPlayerBars();
+      drawBoard();
+
+      scheduleNextTurnActivity();
+    }
+
+    // =========================================================================
+    // 8. POINTER TAP + SMOOTH TOUCH/MOUSE DRAG-AND-DROP INTERACTION
+    // =========================================================================
+    function getCanvasCoords(ev) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ev.clientX - rect.left,
+        y: ev.clientY - rect.top
+      };
+    }
+
+    function onPointerDown(ev) {
+      SoundFX.unlock();
+      if (!isHumanTurn() || state.aiThinking || state.gameOver) return;
+      const pt = getCanvasCoords(ev);
+      const sq = xyToSq(pt.x, pt.y);
+      if (!sq) return;
+
+      const curSide = gameEngine.getSide();
+      const ownTag = curSide === 0 ? 8 : 16;
+      const clickedPc = gameEngine.getBoard()[sq];
+
+      // If tapping a legal destination of already-selected piece -> execute immediately!
+      if (state.selectedSq) {
+        const chosen = state.legalForSelected.find(mv => ((mv >> 8) & 0xFF) === sq);
+        if (chosen) {
+          applyMoveOnBoard(chosen);
+          return;
+        }
+      }
+
+      if (clickedPc && (clickedPc & ownTag) !== 0) {
+        state.selectedSq = sq;
+        const allLegal = gameEngine.getLegalMoves();
+        state.legalForSelected = allLegal.filter(mv => (mv & 0xFF) === sq);
+        state.drag = { sq, pc: clickedPc, x: pt.x, y: pt.y, startX: pt.x, startY: pt.y, moved: false };
+        if (canvas.setPointerCapture && ev.pointerId !== undefined) {
+          try { canvas.setPointerCapture(ev.pointerId); } catch (_) {}
+        }
+        SoundFX.select();
+        drawBoard();
+      } else {
+        state.selectedSq = 0;
+        state.legalForSelected = [];
+        drawBoard();
+      }
+    }
+
+    function onPointerMove(ev) {
+      if (!state.drag) return;
+      const pt = getCanvasCoords(ev);
+      if (!state.drag.moved && Math.hypot(pt.x - state.drag.startX, pt.y - state.drag.startY) > 6) {
+        state.drag.moved = true;
+      }
+      if (state.drag.moved) {
+        state.drag.x = pt.x;
+        state.drag.y = pt.y;
+        drawBoard();
+      }
+    }
+
+    function onPointerUp(ev) {
+      if (!state.drag) return;
+      const d = state.drag;
+      state.drag = null;
+      if (d.moved) {
+        const pt = getCanvasCoords(ev);
+        const dropSq = xyToSq(pt.x, pt.y);
+        if (dropSq && dropSq !== d.sq) {
+          const chosen = state.legalForSelected.find(mv => ((mv >> 8) & 0xFF) === dropSq);
+          if (chosen) {
+            applyMoveOnBoard(chosen);
+            return;
+          }
+        }
+        drawBoard();
+      }
+    }
+
+    function undoLastTurn() {
+      if (state.mode === 'aivsai' || state.moveRecords.length === 0) return;
+      if (state.aiThinking || state.coachThinking) {
+        state.currentJobId++;
+        initWorker();
+        state.aiThinking = false;
+        state.coachThinking = false;
+      }
+
+      let popped = 0;
+      if (state.mode === 'pvp') {
+        // In 2-Player Offline mode, undo 1 single move so the previous player can retake!
+        const rec = state.moveRecords.pop();
+        gameEngine.unmakeMove();
+        if (rec.captured) {
+          if (rec.side === 0) state.capturedByRed.pop();
+          else state.capturedByBlack.pop();
+        }
+        popped = 1;
+      } else {
+        const humanSide = state.mode === 'red' ? 0 : 1;
+        while (state.moveRecords.length > 0) {
+          const rec = state.moveRecords.pop();
+          gameEngine.unmakeMove();
+          if (rec.captured) {
+            if (rec.side === 0) state.capturedByRed.pop();
+            else state.capturedByBlack.pop();
+          }
+          popped++;
+          if (gameEngine.getSide() === humanSide) break;
+        }
+      }
+
+      if (popped > 0) {
+        state.gameOver = false;
+        document.getElementById('gameOverOverlay').classList.add('hidden');
+        state.selectedSq = 0;
+        state.legalForSelected = [];
+        clearCoachOverlays();
+        state.lastMove = state.moveRecords.length > 0 ? state.moveRecords[state.moveRecords.length - 1].mv : 0;
+        const evVal = gameEngine.evaluate();
+        updateEvaluationBar(gameEngine.getSide() === 0 ? evVal : -evVal);
+        showBoardBanner('', 0);
+        renderMoveHistory();
+        renderPlayerBars();
+        drawBoard();
+        showToast('Đã đi lại nước trước');
+        if (state.autoCoach && isHumanTurn()) requestAutoCoach();
+      }
+    }
+
+    function copyTextSafe(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(msg); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 9. PREFERENCES & UI EVENT BINDINGS
+    // =========================================================================
+    function savePrefs() {
+      try {
+        localStorage.setItem('thien_co_xiangqi_v2_prefs', JSON.stringify({
+          aiLevel: state.aiLevel,
+          customThinkSec: state.customThinkSec,
+          pieceStyleIdx: state.pieceStyleIdx,
+          themeIdx: state.themeIdx,
+          autoCoach: state.autoCoach
+        }));
+      } catch (_) {}
+    }
+
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem('thien_co_xiangqi_v2_prefs');
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (p.aiLevel >= 1 && p.aiLevel <= 6) state.aiLevel = p.aiLevel;
+        if (p.customThinkSec >= 1 && p.customThinkSec <= 10) state.customThinkSec = p.customThinkSec;
+        if (p.pieceStyleIdx >= 0 && p.pieceStyleIdx < PIECE_SKINS.length) state.pieceStyleIdx = p.pieceStyleIdx;
+        if (p.themeIdx >= 0 && p.themeIdx < BOARD_THEMES.length) state.themeIdx = p.themeIdx;
+        if (typeof p.autoCoach === 'boolean') state.autoCoach = p.autoCoach;
+      } catch (_) {}
+    }
+
+    function syncControlLabels() {
+      document.getElementById('aiLevelSelect').value = String(state.aiLevel);
+      document.getElementById('thinkTimeSlider').value = String(state.customThinkSec);
+      document.getElementById('thinkTimeValue').textContent = state.customThinkSec.toFixed(1) + 's';
+      document.getElementById('pieceStyleLabel').textContent = PIECE_SKINS[state.pieceStyleIdx].name;
+      document.getElementById('themeCycleLabel').textContent = BOARD_THEMES[state.themeIdx].name;
+
+      const cfg = AI_LEVELS[state.aiLevel];
+      document.getElementById('eloEstimateBadge').textContent = state.mode === 'pvp' ? '👥 Đối Kháng 2 Người' : cfg.elo;
+      const shownSec = state.aiLevel === 6 ? state.customThinkSec : (cfg.timeMs / 1000);
+      document.getElementById('aiTimeReadout').textContent = `Tối đa ${shownSec} giây / nước`;
+
+      const modeMap = {
+        red: 'modePlayRedBtn',
+        black: 'modePlayBlackBtn',
+        pvp: 'modeTwoPlayerBtn',
+        aivsai: 'modeAiVsAiBtn'
+      };
+      ['modePlayRedBtn', 'modePlayBlackBtn', 'modeTwoPlayerBtn', 'modeAiVsAiBtn'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (id === modeMap[state.mode]) btn.classList.add('pill-active');
+        else btn.classList.remove('pill-active');
+      });
+
+      const coachBtn = document.getElementById('autoCoachBtn');
+      document.getElementById('autoCoachState').textContent = state.autoCoach ? 'Bật' : 'Tắt';
+      if (state.autoCoach) coachBtn.classList.add('coach-active');
+      else coachBtn.classList.remove('coach-active');
+
+      const autoBtn = document.getElementById('autoPlayBtn');
+      document.getElementById('autoPlayState').textContent = state.autoPlay ? 'Bật' : 'Tắt';
+      if (state.autoPlay) autoBtn.classList.add('pill-active');
+      else autoBtn.classList.remove('pill-active');
+
+      const f2fBtn = document.getElementById('faceToFaceBtn');
+      document.getElementById('faceToFaceState').textContent = state.faceToFace ? '180°' : 'Tắt';
+      if (state.faceToFace) f2fBtn.classList.add('pill-active');
+      else f2fBtn.classList.remove('pill-active');
+    }
+
+    function bindEvents() {
+      canvas.addEventListener('pointerdown', onPointerDown);
+      canvas.addEventListener('pointermove', onPointerMove);
+      canvas.addEventListener('pointerup', onPointerUp);
+      canvas.addEventListener('pointercancel', onPointerUp);
+
+      document.getElementById('newGameBtn').addEventListener('click', () => {
+        SoundFX.unlock();
+        NativeAdMobBridge.maybeShowInterstitialOnRematch();
+        startNewGame();
+      });
+      document.getElementById('overlayRematchBtn').addEventListener('click', () => {
+        SoundFX.unlock();
+        NativeAdMobBridge.maybeShowInterstitialOnRematch();
+        startNewGame();
+      });
+      document.getElementById('overlayReviewBtn').addEventListener('click', () => {
+        document.getElementById('gameOverOverlay').classList.add('hidden');
+      });
+
+      document.getElementById('undoBtn').addEventListener('click', undoLastTurn);
+      document.getElementById('hintBtn').addEventListener('click', () => {
+        SoundFX.unlock();
+        if (isHumanTurn() && !state.aiThinking) requestAutoCoach();
+      });
+      document.getElementById('flipBoardBtn').addEventListener('click', () => {
+        state.flipped = !state.flipped;
+        renderPlayerBars();
+        drawBoard();
+      });
+      document.getElementById('forceMoveBtn').addEventListener('click', forceAiMoveNow);
+
+      // Auto-Coach ("Tự Chỉ")
+      document.getElementById('autoCoachBtn').addEventListener('click', () => {
+        SoundFX.unlock();
+        state.autoCoach = !state.autoCoach;
+        syncControlLabels();
+        savePrefs();
+        if (state.autoCoach) {
+          showToast('🎯 Đã bật Tự Chỉ: Tự động phân tích nước đi & đe dọa!');
+          if (isHumanTurn() && !state.aiThinking) requestAutoCoach();
+        } else {
+          clearCoachOverlays();
+          drawBoard();
+          showToast('Đã tắt Tự Chỉ');
+        }
+      });
+
+      // Auto-Play ("Tự Đánh")
+      document.getElementById('autoPlayBtn').addEventListener('click', () => {
+        SoundFX.unlock();
+        state.autoPlay = !state.autoPlay;
+        syncControlLabels();
+        renderPlayerBars();
+        if (state.autoPlay) {
+          showToast('🤖 Đã bật Tự Đánh: AI sẽ tự động triển khai quân!');
+          if (!state.aiThinking && !state.gameOver) requestAiTurn('play');
+        } else {
+          showToast('Đã tắt Tự Đánh — Bạn nắm quyền điều quân');
+        }
+      });
+
+      // Face-to-Face 180° Tabletop Rotation
+      document.getElementById('faceToFaceBtn').addEventListener('click', () => {
+        state.faceToFace = !state.faceToFace;
+        syncControlLabels();
+        drawBoard();
+        showToast(state.faceToFace ? '👥 Đã xoay quân đối diện 180° cho 2 người ngồi đối mặt' : 'Đã đặt chiều quân cờ chuẩn');
+      });
+
+      // Game Modes
+      document.getElementById('modePlayRedBtn').addEventListener('click', () => {
+        SoundFX.unlock();
+        state.mode = 'red';
+        state.autoPlay = false;
+        state.faceToFace = false;
+        syncControlLabels();
+        startNewGame();
+      });
+      document.getElementById('modePlayBlackBtn').addEventListener('click', () => {
+        SoundFX.unlock();
+        state.mode = 'black';
+        state.autoPlay = false;
+        state.faceToFace = false;
+        syncControlLabels();
+        startNewGame();
+      });
+      document.getElementById('modeTwoPlayerBtn').addEventListener('click', () => {
+        SoundFX.unlock();
+        state.mode = 'pvp';
+        state.autoPlay = false;
+        state.faceToFace = true;
+        syncControlLabels();
+        startNewGame();
+        showToast('👥 Chế độ 2 Người Offline (Quân Đen xoay đối diện 180°)');
+      });
+      document.getElementById('modeAiVsAiBtn').addEventListener('click', () => {
+        SoundFX.unlock();
+        state.mode = 'aivsai';
+        state.autoPlay = false;
+        state.faceToFace = false;
+        syncControlLabels();
+        startNewGame();
+      });
+
+      document.getElementById('aiLevelSelect').addEventListener('change', (e) => {
+        state.aiLevel = parseInt(e.target.value, 10) || 6;
+        syncControlLabels();
+        renderPlayerBars();
+        savePrefs();
+      });
+
+      document.getElementById('thinkTimeSlider').addEventListener('input', (e) => {
+        state.customThinkSec = parseFloat(e.target.value) || 3.5;
+        if (state.aiLevel !== 6) state.aiLevel = 6;
+        syncControlLabels();
+        savePrefs();
+      });
+
+      document.getElementById('clockSelect').addEventListener('change', (e) => {
+        const sec = parseInt(e.target.value, 10) || 0;
+        state.clockInitialSec = sec;
+        state.clockIncrementSec = sec === 900 ? 5 : 0;
+        startNewGame();
+      });
+
+      document.getElementById('scenarioSelect').addEventListener('change', (e) => {
+        state.scenarioKey = e.target.value;
+        if (state.scenarioKey !== 'standard' && state.mode === 'black') {
+          state.mode = 'red';
+        }
+        syncControlLabels();
+        startNewGame();
+      });
+
+      document.getElementById('pieceStyleBtn').addEventListener('click', () => {
+        state.pieceStyleIdx = (state.pieceStyleIdx + 1) % PIECE_SKINS.length;
+        ensureSprites(geom.radius, state.pieceStyleIdx);
+        syncControlLabels();
+        savePrefs();
+        drawBoard();
+        showToast('Bộ quân cờ: ' + PIECE_SKINS[state.pieceStyleIdx].name);
+      });
+
+      document.getElementById('themeCycleBtn').addEventListener('click', () => {
+        state.themeIdx = (state.themeIdx + 1) % BOARD_THEMES.length;
+        syncControlLabels();
+        savePrefs();
+        drawBoard();
+      });
+
+      document.getElementById('soundToggleBtn').addEventListener('click', () => {
+        const on = SoundFX.toggle();
+        document.getElementById('soundToggleLabel').textContent = on ? '🔊 Âm thanh' : '🔇 Tắt tiếng';
+        if (on) SoundFX.select();
+      });
+
+      document.getElementById('copyNotationBtn').addEventListener('click', () => {
+        if (state.moveRecords.length === 0) {
+          showToast('Chưa có nước đi để sao chép');
+          return;
+        }
+        const lines = [];
+        for (let i = 0; i < state.moveRecords.length; i += 2) {
+          const r = state.moveRecords[i] ? state.moveRecords[i].vn : '';
+          const b = state.moveRecords[i + 1] ? state.moveRecords[i + 1].vn : '';
+          lines.push(`${Math.floor(i / 2) + 1}. ${r}${b ? '   ' + b : ''}`);
+        }
+        copyTextSafe(lines.join('\n'), 'Đã sao chép biên bản ván đấu!');
+      });
+
+      // Modals
+      const fenModal = document.getElementById('fenModal');
+      const fenInput = document.getElementById('fenInputBox');
+      const fenErr = document.getElementById('fenErrorMsg');
+      document.getElementById('openFenModalBtn').addEventListener('click', () => {
+        fenInput.value = gameEngine.toFEN();
+        fenErr.classList.add('hidden');
+        fenModal.classList.remove('hidden');
+      });
+      document.getElementById('closeFenModalBtn').addEventListener('click', () => fenModal.classList.add('hidden'));
+      document.getElementById('copyFenBtn').addEventListener('click', () => copyTextSafe(gameEngine.toFEN(), 'Đã sao chép mã FEN!'));
+      document.getElementById('applyFenBtn').addEventListener('click', () => {
+        const candidate = fenInput.value.trim();
+        const checker = createEngineCore();
+        if (!checker.loadFEN(candidate)) {
+          fenErr.textContent = 'Mã FEN không hợp lệ hoặc Tướng đối phương đang bị chiếu sẵn!';
+          fenErr.classList.remove('hidden');
+          return;
+        }
+        fenModal.classList.add('hidden');
+        startNewGame(candidate);
+        showToast('Đã nạp thế cờ FEN thành công!');
+      });
+
+      const rulesModal = document.getElementById('rulesModal');
+      document.getElementById('rulesModalBtn').addEventListener('click', () => rulesModal.classList.remove('hidden'));
+      document.getElementById('closeRulesModalBtn').addEventListener('click', () => rulesModal.classList.add('hidden'));
+      document.getElementById('okRulesModalBtn').addEventListener('click', () => rulesModal.classList.add('hidden'));
+
+      const deployModal = document.getElementById('deployModal');
+      document.getElementById('deployModalBtn').addEventListener('click', () => deployModal.classList.remove('hidden'));
+      document.getElementById('closeDeployModalBtn').addEventListener('click', () => deployModal.classList.add('hidden'));
+      document.getElementById('okDeployModalBtn').addEventListener('click', () => deployModal.classList.add('hidden'));
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          fenModal.classList.add('hidden');
+          rulesModal.classList.add('hidden');
+          deployModal.classList.add('hidden');
+        }
+      });
+    }
+
+    window.onload = function () {
+      NativeAdMobBridge.init();
+      loadPrefs();
+      initWorker();
+      syncControlLabels();
+      bindEvents();
+      resizeCanvas();
+      startNewGame();
+    };
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
