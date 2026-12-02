@@ -1,0 +1,15 @@
+{
+  "name": "thien-co-ky-dao-android",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "android:prepare": "npx cap add android && npx cap sync android"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.1.2"
+  },
+  "dependencies": {
+    "@capacitor/android": "6.1.2",
+    "@capacitor/core": "6.1.2"
+  }
+}
