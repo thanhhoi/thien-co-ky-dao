@@ -1,0 +1,9 @@
+{
+  "appId": "vn.thienco.cotuong",
+  "appName": "Thiên Cơ Kỳ Đạo",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
