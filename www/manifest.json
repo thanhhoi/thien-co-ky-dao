@@ -1,0 +1,26 @@
+{
+  "name": "Thiên Cơ Kỳ Đạo: Cờ Tướng AI",
+  "short_name": "Thiên Cơ Cờ Tướng",
+  "description": "Cờ Tướng AI Chiến Thần 100% Offline, Tự Chỉ Nước Đi & Đấu 2 Người Đối Diện",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c0907",
+  "theme_color": "#120d0a",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
